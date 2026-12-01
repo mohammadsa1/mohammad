@@ -41,19 +41,21 @@ def load(name):
 
 
 def make():
-    C5, E5, G5, C6, E6, G6, B6, G4 = 523.25, 659.25, 783.99, 1046.5, 1318.5, 1568.0, 1975.5, 392.0
+    """Very soft palette: everything low-passed, no bells or chimes."""
     S = {}
-    S['marimba'] = mix((0, marimba(C5, .5)), (.0, marimba(E5, .35)), (.0, marimba(G5, .3)), (.09, marimba(C6, .3)))
-    for i, f in enumerate([C5, E5, G5, C6]): S[f'pop{i}'] = marimba(f, .45)
-    S['step'] = mix((0, marimba(G4, .45)), (.08, marimba(C5, .45)))
-    S['tock'] = .35 * mix((0, tone(1150, .08, .012)), (0, .6 * tone(620, .1, .02)))
-    S['tick'] = .18 * tone(2400, .03, .004)
-    S['tap'] = lp(load('click1'), 3500) * .45
-    S['key'] = lp(load('click3'), 3000) * .22
-    S['lock'] = mix((0, marimba(G4 / 2 * 2, .35)), (.05, .3 * tone(900, .08, .015)))
-    for i, f in enumerate([E6, G6, B6]): S[f'bell{i}'] = bell(f, .22)
-    S['bell2'] = bell(G6, .2)
-    S['done'] = mix((0, bell(C6, .18)), (.06, bell(E6, .16)), (.12, bell(G6, .15)))
+    def bloop(f0, f1, dur, g):
+        n = int(dur * SR); t = np.arange(n) / SR
+        f = f0 + (f1 - f0) * t / dur
+        return g * lp(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / (dur / 3)) * np.minimum(1, t / .004), 1800)
+    S['thump'] = bloop(150, 90, .22, .9)
+    S['tock'] = lp(.5 * tone(700, .07, .012), 2200)
+    for i, f in enumerate([330, 370, 415, 440]): S[f'pop{i}'] = bloop(f, f * .85, .09, .45)
+    S['step'] = bloop(260, 200, .12, .5)
+    S['tick'] = lp(.12 * tone(1400, .03, .004), 2200)
+    S['tap'] = lp(load('click1'), 2000) * .35
+    S['key'] = lp(load('click3'), 1800) * .16
+    S['lock'] = bloop(200, 150, .15, .55)
+    for name in ['marimba', 'bell0', 'bell1', 'bell2', 'done']: S[name] = bloop(300, 260, .1, .35)
     return S
 
 
@@ -72,8 +74,8 @@ def main():
         if s is None: miss.add(c['s']); continue
         o = int(c['t'] * SR); seg = s[:max(0, len(out) - o)] * c['g']; out[o:o + len(seg)] += seg
     if miss: print('missing:', miss)
-    y = out + .14 * reverb(out)
-    y = lp(y, 9000)
+    y = out + .08 * reverb(out)
+    y = lp(y, 4000)
     y *= .8 / max(1e-6, np.abs(y).max())
     pcm = (y * 32767).astype(np.int16)
     with wave.open(sys.argv[2], 'wb') as w:

@@ -53,6 +53,8 @@ bdi{unicode-bidi:isolate}
 .t-l{font-weight:900;font-size:76px;line-height:1.2;text-align:center}
 .t-m{font-weight:800;font-size:40px;line-height:1.35;text-align:center;color:var(--muted)}
 .or{color:var(--o)}
+.strike{position:relative;color:var(--muted)}
+.strike::after{content:"";position:absolute;right:-6px;left:-6px;top:54%;height:12px;border-radius:6px;background:var(--o);transform-origin:right center;transform:scaleX(var(--sx,0))}
 .mk{position:relative;display:inline-block;padding:0 18px;z-index:0;color:#fff}
 .mk::before{content:"";position:absolute;inset:8% -4px 4% -4px;border-radius:22px;background:linear-gradient(135deg,var(--o2),var(--o));z-index:-1;transform-origin:right center;transform:scaleX(var(--hx,0));box-shadow:0 10px 30px rgba(242,106,27,.35)}
 .pill{height:68px;padding:0 30px;border-radius:40px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:32px;white-space:nowrap}
@@ -193,8 +195,8 @@ bdi{unicode-bidi:isolate}
 
   <!-- ============ HOOK: result ============ -->
   <div class="scene" id="s1"><div class="stack" style="gap:22px">
-    <div class="t-xl" id="h1"><span class="w">عرضك</span> <span class="w">جاهز</span></div>
-    <div class="t-xl" id="h2" style="font-size:104px;margin-top:-14px"><span class="w">بـ</span><span class="w mk">5 دقايق</span></div>
+    <div class="t-xl" id="h1" style="font-size:100px"><span class="w">بطّل</span> <span class="w">تضيّع</span> <span class="w strike">ساعات</span></div>
+    <div class="t-xl" id="h2" style="font-size:96px;margin-top:-18px"><span class="w">على</span> <span class="w or">الـPresentation</span></div>
     <div id="win" class="glass">
       <div class="bar"><img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)"><span><bdi>Bloom Café</bdi> — خطة 2027</span><div class="share">Share</div></div>
       <div id="frame"><div id="deck">
@@ -213,9 +215,7 @@ bdi{unicode-bidi:isolate}
       </div></div>
       <div id="thumbs"></div>
     </div>
-    <div class="row" id="for" style="gap:14px">
-      <div class="pill glass w">لزبونك</div><div class="pill glass w">لمديرك</div><div class="pill glass w">للرعاة</div><div class="pill glass w">لأي حدا</div>
-    </div>
+    <div class="pill o" id="pay" style="height:84px;font-size:38px;padding:0 38px">هاد العرض انعمل بـ5 دقايق <span style="background:#fff;color:var(--o);border-radius:50%;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:28px">✓</span></div>
   </div></div>
 
   <!-- ============ STEP 1 ============ -->

@@ -1,6 +1,6 @@
 /* Deterministic reel timeline (v4, light notebook). window.render(t) draws the frame at t seconds. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const DUR = 23.0;
+const DUR = 20.6;
 const CUES = [];
 const cue = (t, s, g = 1) => CUES.push({ t: +t.toFixed(3), s, g });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -39,10 +39,10 @@ function cursorPath(t0, pts, taps = []) {
 }
 
 /* ================================================================ */
-const SLIDE_T = [.15, 1.05, 1.95, 2.85];
-const TYPE = { t0: 12.35, t1: 13.75, text: 'اعمل عرض 8 سلايدات لـ Bloom Café', text2: ' بألوان البراند والخط Cairo، وحط الصور اللي رفعتها، و…' };
-const CTYPE = { t0: 19.75, dt: .085, text: 'slide' };
-const GEN = [{ t0: 15.05, d: 1.7 }, { t0: 15.1, d: 1.9 }, { t0: 15.15, d: 2.1 }];
+const SLIDE_T = [.08, .52, .96, 1.4];
+const TYPE = { t0: 9.95, t1: 11.35, text: 'اعمل عرض 8 سلايدات لـ Bloom Café', text2: ' بألوان البراند والخط Cairo، وحط الصور اللي رفعتها، و…' };
+const CTYPE = { t0: 17.15, dt: .085, text: 'slide' };
+const GEN = [{ t0: 12.65, d: 1.7 }, { t0: 12.7, d: 1.9 }, { t0: 12.75, d: 2.1 }];
 
 function build() {
   const bloom = '<circle cx="50" cy="50" r="48" fill="#1F3D2B" stroke="#F6EFE3" stroke-width="3"/><path d="M50 20 C66 33 66 57 50 74 C34 57 34 33 50 20Z" fill="#8DB255"/><path d="M50 74 C40 60 26 56 18 58 C24 70 38 76 50 74Z" fill="#8DB255" opacity=".8"/><path d="M50 74 C60 60 74 56 82 58 C76 70 62 76 50 74Z" fill="#8DB255" opacity=".8"/><circle cx="50" cy="80" r="5" fill="#D9683C"/>';
@@ -68,25 +68,26 @@ function build() {
   const SEND = center('#send'), POST = center('#post');
   ['#s2', '#s4', '#s5'].forEach(s => $(s).style.opacity = 0);
 
-  /* ============ HOOK 0 – 4.9 ============ */
+  /* ============ HOOK 0 – 2.5 : payoff first ============ */
   tl.set('#s1', { opacity: 1 }, 0);
-  cue(0, 'marimba', .9);
-  tl.fromTo('#h1', { scale: 1.08 }, { scale: 1, duration: .8, ease: 'power3.out' }, 0);
-  words('#h2', .2, .1, .5); mark('#h2 .mk', .35, .5); cue(.35, 'bell2', .6);
-  rise('#win', .1, .8, { y: 80, scale: .94 });
+  cue(0, 'thump', .9);
+  tl.fromTo('#h1', { scale: 1.06 }, { scale: 1, duration: .7, ease: 'power3.out' }, 0);
+  tl.fromTo('.strike', { '--sx': 0 }, { '--sx': 1, duration: .35, ease: 'power2.out' }, .35); cue(.35, 'tock', .7);
+  words('#h2', .15, .08, .4);
+  rise('#win', .05, .55, { y: 60, scale: .95 });
   SLIDE_T.forEach((t, i) => {
     const g = '#g' + (i + 1); hide(g);
-    tl.fromTo(g, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, t);
-    $$(g + ' > *').forEach((e, k) => { hide(e); tl.fromTo(e, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, t + .1 + k * .05); });
-    if (i) cue(t, 'tock', .7);
-    popIn('#th' + (i + 1), t + .18, .4);
+    tl.fromTo(g, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, t);
+    $$(g + ' > *').forEach((e, k) => { hide(e); tl.fromTo(e, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .28, ease: 'power3.out' }, t + .05 + k * .025); });
+    if (i) cue(t, 'tock', .45);
+    popIn('#th' + (i + 1), t + .1, .3);
   });
-  words('#for', 2.3, .16, .5); [2.3, 2.46, 2.62, 2.78].forEach((t, i) => cue(t, 'pop' + i, .8));
-  sceneOut('#s1', 4.6);
+  popIn('#pay', 1.35, .45); cue(1.35, 'thump', .8);
+  sceneOut('#s1', 2.3);
 
   /* ============ STEP 1 4.9 – 8.5 ============ */
-  { const B = 4.9;
-  sceneIn('#s2', B); cue(B, 'step', .9);
+  { const B = 2.5;
+  sceneIn('#s2', B); cue(B, 'step', .7);
   popIn('#p1', B + .05); words('#t1', B + .18, .07);
   ['#r1', '#r2', '#r3'].forEach((s, i) => rise(s, B + .4 + i * .1, .55));
   const tt = [B + 1.15, B + 1.6, B + 2.05];
@@ -98,8 +99,8 @@ function build() {
   sceneOut('#s2', B + 3.3); }
 
   /* ============ STEP 2 8.5 – 11.9 ============ */
-  { const B = 8.5;
-  sceneIn('#s3', B); cue(B, 'step', .9);
+  { const B = 6.1;
+  sceneIn('#s3', B); cue(B, 'step', .7);
   popIn('#p2', B + .05); words('#t2', B + .18, .07);
   rise('#kit', B + .4, .6);
   popIn('#klogo', B + .65, .5); cue(B + .65, 'pop0', .7);
@@ -110,8 +111,8 @@ function build() {
   sceneOut('#s3', B + 3.1); }
 
   /* ============ STEP 3 11.9 – 18.5 ============ */
-  { const B = 11.9;
-  sceneIn('#s4', B); cue(B, 'step', .9);
+  { const B = 9.5;
+  sceneIn('#s4', B); cue(B, 'step', .7);
   popIn('#p3', B + .05); words('#t3', B + .18, .07);
   rise('#comp', B + .35, .6);
   for (let k = 0, t = TYPE.t0; t < TYPE.t1; k++, t += .11) cue(t, 'key', .5);
@@ -123,11 +124,11 @@ function build() {
   ['#gc1', '#gc2', '#gc3'].forEach((s, i) => rise(s, B + 3.05 + i * .08, .55));
   GEN.forEach((g, i) => { [.3, .55, .8].forEach(k => cue(g.t0 + g.d * k, 'tick', .35)); cue(g.t0 + g.d, 'bell' + i, .5); popIn('#ex' + (i + 1), g.t0 + g.d + .05, .4); });
   popIn('#ok3', B + 5.5); cue(B + 5.5, 'done', .8);
-  sceneOut('#s4', B + 6.3); }
+  sceneOut('#s4', B + 6.15); }
 
   /* ============ CTA 18.6 – 23.0 ============ */
-  { const B = 18.6;
-  sceneIn('#s5', B); cue(B, 'step', .9);
+  { const B = 15.9;
+  sceneIn('#s5', B); cue(B, 'step', .7);
   words('#c1', B + .05, .08);
   rise('#cbox', B + .45, .6);
   hide(['#cm1', '#heart']);
@@ -152,23 +153,23 @@ function custom(t) {
   // gentle camera drift, no shakes
   world.style.transform = `scale(${(1 + .008 * Math.sin(t * .5)).toFixed(4)})`;
   // hook: stats count-up + active thumb
-  const sp = ss(1.3, 2.1, t);
+  const sp = ss(.6, 1.0, t);
   $('#v1').textContent = '+' + Math.round(38 * sp) + '%'; $('#v2').textContent = Math.round(12 * sp) + 'K'; $('#v3').textContent = (4.9 * sp).toFixed(1) + '★';
   ['80%', '70%', '95%'].forEach((w, i) => $('#b3' + (i + 1)).style.width = (parseFloat(w) * sp) + '%');
   let cur = -1; SLIDE_T.forEach((s, i) => { if (t >= s) cur = i; }); $$('.th').forEach((e, i) => e.classList.toggle('on', i === cur));
   // typing (visible + locked part)
   const P = [...TYPE.text, ...TYPE.text2], L1 = [...TYPE.text].length; const n = Math.floor(clamp((t - TYPE.t0) / (TYPE.t1 - TYPE.t0)) * P.length);
   $('#ptxt').textContent = P.slice(0, Math.min(n, L1)).join(''); $('#ptxt2').textContent = P.slice(L1, Math.max(L1, n)).join('');
-  $('#caret').style.opacity = (t > TYPE.t0 && t < TYPE.t1) || (Math.floor(t * 2.2) % 2 === 0 && t < 14.6) ? 1 : 0;
-  const cn = t < 20.55 ? Math.floor(clamp((t - CTYPE.t0) / (CTYPE.dt * 5)) * 5) : 0;
+  $('#caret').style.opacity = (t > TYPE.t0 && t < TYPE.t1) || (Math.floor(t * 2.2) % 2 === 0 && t < 12.2) ? 1 : 0;
+  const cn = t < 17.85 ? Math.floor(clamp((t - CTYPE.t0) / (CTYPE.dt * 5)) * 5) : 0;
   $('#ctxt').textContent = CTYPE.text.slice(0, cn); $('#ccaret').style.opacity = Math.floor(t * 2.2) % 2 === 0 ? 1 : 0;
   // slide pill breathing
-  const k = t > 21.3 ? .5 + .5 * Math.sin((t - 21.3) * 4) : 0;
+  const k = t > 18.6 ? .5 + .5 * Math.sin((t - 18.6) * 4) : 0;
   $('#slidepill').style.boxShadow = `0 16px ${40 + 20 * k}px rgba(242,106,27,${.35 + .2 * k})`;
   genCards(t);
 }
 function genCards(t) {
-  if (t < 14.8 || t > 18.6) return;
+  if (t < 12.4 || t > 16.0) return;
   GEN.forEach((g, i) => {
     const n = i + 1, p = clamp((t - g.t0) / g.d), A = $('#m' + n + 'a'), B = $('#m' + n + 'b');
     const shp = (((t * .9 + i * .3) % 1) * 300 - 100) + '% 0';
