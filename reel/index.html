@@ -14,118 +14,63 @@
 @font-face{font-family:Cairo;font-weight:900;src:url(assets/fonts/cairo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --orange:#F26A1B; --orange2:#FF9A4D; --red:#FF3B3B; --green:#22C55E; --violet:#8B5CF6; --blue:#3B82F6;
-  --forest:#1F3D2B; --matcha:#8DB255; --cream:#F6EFE3; --terra:#D9683C; --gold:#FBBC04;
+  --o:#F26A1B; --o2:#FF9A57; --o-soft:#FFE4D2; --o-tint:#FFF1E7;
+  --ink:#231C17; --muted:#7A6E64; --paper:#FCF7F0; --line:rgba(242,106,27,.13);
+  --green:#1FA35B; --forest:#1F3D2B; --matcha:#8DB255; --cream:#F6EFE3; --terra:#D9683C; --gold:#FBBC04;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:#05070D}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Cairo,'Noto Color Emoji',sans-serif;color:#fff;background:#06080F}
+html,body{margin:0;background:var(--paper)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Cairo,'Noto Color Emoji',sans-serif;color:var(--ink);background:var(--paper)}
 .abs{position:absolute}
 bdi{unicode-bidi:isolate}
 .emoji{font-family:'Noto Color Emoji';font-weight:400}
 
-/* ---------- background: notebook paper + glow blobs ---------- */
-#bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#141a33 0%,#070912 60%,#04050a 100%)}
-.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;left:0;top:0;will-change:transform}
-#grid{position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.045) 1.5px,transparent 1.5px);
-  background-size:60px 60px;background-position:30px 12px;
-  -webkit-mask-image:radial-gradient(130% 90% at 50% 45%,#000 55%,transparent 100%)}
-#margin{position:absolute;top:0;bottom:0;right:96px;width:3px;background:linear-gradient(transparent,rgba(255,95,95,.35) 12%,rgba(255,95,95,.35) 88%,transparent)}
-#rings{position:absolute;left:0;top:118px;width:1080px;height:140px}
-#grain{position:absolute;inset:-64px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
-#vignette{position:absolute;inset:0;background:radial-gradient(110% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
-#tint{position:absolute;inset:0;pointer-events:none;opacity:0}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#progress{position:absolute;left:0;top:0;height:8px;width:0;background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 0 18px var(--orange)}
+/* ---------- notebook paper ---------- */
+#paper{position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 0%,#FFF3E8 0%,var(--paper) 55%),var(--paper)}
+.glow{position:absolute;width:1000px;height:1000px;border-radius:50%;left:0;top:0}
+#grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--line) 1.5px,transparent 1.5px);background-size:60px 60px;background-position:0 30px}
+#marks{position:absolute;top:212px;left:120px;display:flex;gap:10px;align-items:flex-end;direction:ltr}
+#marks i{display:block;width:46px;height:3px;border-radius:2px;background:rgba(35,28,23,.28);position:relative}
+#marks i::after{content:"";position:absolute;right:-6px;bottom:0;width:3px;height:14px;border-radius:2px;background:rgba(35,28,23,.28)}
+#ribbon{position:absolute;right:52px;top:-20px;width:30px;height:1560px;background:linear-gradient(90deg,#d9560c,var(--o) 45%,#ff8a45 60%,#d9560c);box-shadow:2px 0 6px rgba(120,50,10,.25);clip-path:polygon(0 0,100% 0,100% 100%,50% 97.6%,0 100%)}
+#grain{position:absolute;inset:-128px;opacity:.05;mix-blend-mode:multiply;pointer-events:none}
+#progress{position:absolute;left:0;top:0;height:7px;width:0;background:linear-gradient(90deg,var(--o),var(--o2))}
 
-/* ---------- glass ---------- */
-.glass{
-  background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.08));
-  backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);
-  border:2px solid rgba(255,255,255,.20);border-radius:40px;
-  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(255,255,255,.06),inset 0 0 40px rgba(255,255,255,.04);
-  overflow:hidden}
+/* ---------- glass (light) ---------- */
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.52));
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1.5px solid rgba(255,255,255,.95);border-radius:36px;
+  box-shadow:0 24px 60px rgba(150,70,20,.13),0 3px 10px rgba(150,70,20,.07),inset 0 1px 0 #fff;position:relative;overflow:hidden}
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(115deg,transparent calc(var(--sh,-40%) - 18%),rgba(255,255,255,.22) var(--sh,-40%),transparent calc(var(--sh,-40%) + 18%));mix-blend-mode:screen}
-.glass.dark{background:linear-gradient(140deg,rgba(20,24,44,.55),rgba(10,12,24,.35));}
-.lens{border-color:rgba(255,255,255,.32)}
+  background:linear-gradient(115deg,transparent calc(var(--sh,-40%) - 16%),rgba(255,255,255,.55) var(--sh,-40%),transparent calc(var(--sh,-40%) + 16%))}
 
-/* header row */
-#badge{position:absolute;right:60px;top:262px;height:78px;padding:0 30px 0 34px;border-radius:40px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:34px;opacity:0;white-space:nowrap}
-#badge .dot{width:16px;height:16px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 16px var(--c,#fff)}
-#timer{position:absolute;left:60px;top:262px;height:78px;padding:0 30px;overflow:visible;border-radius:40px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:38px;opacity:0;direction:ltr}
-#timer .num{font-variant-numeric:tabular-nums;letter-spacing:1px}
-
-.scene{position:absolute;inset:0;opacity:0;transform-style:preserve-3d}
-.h-xl{font-weight:900;font-size:96px;line-height:1.15;text-align:center;letter-spacing:-.5px}
-.h-l{font-weight:900;font-size:78px;line-height:1.2;text-align:center}
-.h-m{font-weight:800;font-size:56px;line-height:1.3;text-align:center}
-.muted{color:rgba(255,255,255,.72)}
+/* ---------- auto-layout ---------- */
+.scene{position:absolute;inset:0;opacity:0}
+.stack{position:absolute;left:120px;right:120px;top:300px;height:1220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.row{display:flex;align-items:center;justify-content:center}
 .w{display:inline-block;will-change:transform}
-.hl{position:relative;display:inline-block;padding:0 14px;z-index:0}
-.hl::before{content:"";position:absolute;inset:12% -2px 6% -2px;border-radius:16px;background:var(--hlc,var(--orange));z-index:-1;transform-origin:right center;transform:scaleX(var(--hx,0))}
-.grad-o{background:linear-gradient(90deg,#FFB067,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-xl{font-weight:900;font-size:112px;line-height:1.12;text-align:center}
+.t-l{font-weight:900;font-size:76px;line-height:1.2;text-align:center}
+.t-m{font-weight:800;font-size:40px;line-height:1.35;text-align:center;color:var(--muted)}
+.or{color:var(--o)}
+.mk{position:relative;display:inline-block;padding:0 18px;z-index:0;color:#fff}
+.mk::before{content:"";position:absolute;inset:8% -4px 4% -4px;border-radius:22px;background:linear-gradient(135deg,var(--o2),var(--o));z-index:-1;transform-origin:right center;transform:scaleX(var(--hx,0));box-shadow:0 10px 30px rgba(242,106,27,.35)}
+.pill{height:68px;padding:0 30px;border-radius:40px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:32px;white-space:nowrap}
+.pill.o{background:var(--o);color:#fff;box-shadow:0 10px 26px rgba(242,106,27,.32)}
+.pill .n{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--o);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:26px}
 
-/* hook */
-.tile{position:absolute;width:210px;height:210px;border-radius:58px;display:flex;align-items:center;justify-content:center}
-.tile img{width:116px;height:116px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
-.tlab{width:290px;text-align:center;font-weight:800;font-size:38px;direction:ltr;}
-.tile .lab{position:absolute;bottom:-70px;left:-40px;right:-40px;text-align:center;font-weight:800;font-size:36px;direction:ltr}
-.chatgpt-bg{width:132px;height:132px;border-radius:50%;background:#0d0d0d;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
-.chatgpt-bg img{width:88px;height:88px;filter:invert(1)}
-#slot{display:inline-block;height:1.25em;overflow:hidden;vertical-align:bottom;position:relative;width:300px;text-align:center}
-#slot .list{position:absolute;inset:0 0 auto 0}
-#slot .list div{height:1.25em;line-height:1.25em}
-#slot2{display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;position:relative;width:240px;text-align:center}
-#slot2 .list{position:absolute;inset:0 0 auto 0}
-#slot2 .list div{height:1.3em;line-height:1.3em}
-
-/* ugly slide */
-#ugly{position:absolute;left:120px;top:420px;width:840px;height:472px;background:#fff;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);font-family:Arial,Helvetica,sans-serif;direction:ltr;padding:60px}
-#ugly .ph{border:3px dashed #c4c7cc;color:#9aa0a6;display:flex;align-items:center;justify-content:center}
-#clock{position:absolute;left:70px;top:770px;width:230px;height:230px;border-radius:50%}
-#clock .face{position:absolute;inset:22px;border-radius:50%;border:4px solid rgba(255,255,255,.7)}
-#clock .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:6px;background:#fff}
-#clock .tm{position:absolute;bottom:-62px;left:-40px;right:-40px;text-align:center;font-weight:800;font-size:34px;direction:ltr;color:#FF8A8A}
-
-/* steps */
-.stephead{position:absolute;right:60px;top:380px;left:60px;display:flex;align-items:center;justify-content:center;gap:30px}
-.num{width:128px;height:128px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:76px;flex:none;position:relative}
-.num span{position:relative;z-index:1}
-.stephead .t1{font-weight:900;font-size:62px;line-height:1.15}
-.stephead .t2{font-weight:700;font-size:34px;color:rgba(255,255,255,.72);margin-top:4px}
-.row{position:absolute;left:60px;width:960px;height:150px;border-radius:38px;display:flex;align-items:center;padding:0 28px;gap:26px}
-.row .lt{width:100px;height:100px;border-radius:30px;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14)}
-.row .lt img{width:62px;height:62px}
-.row .nm{font-weight:900;font-size:44px;line-height:1.1;direction:ltr;text-align:right}
-.row .pth{font-weight:700;font-size:27px;color:rgba(255,255,255,.7);margin-top:6px}
-.toggle{position:absolute;left:34px;top:43px;width:124px;height:64px;border-radius:40px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.25)}
-.toggle .knob{position:absolute;top:5px;left:6px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-.toggle .fill{position:absolute;inset:0;border-radius:40px;background:linear-gradient(90deg,#16a34a,#22C55E);opacity:0}
-.check{position:absolute;left:176px;top:47px;width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;box-shadow:0 0 24px rgba(34,197,94,.7);opacity:0}
-
-.swatch{position:absolute;width:112px;height:112px;border-radius:50%;border:4px solid rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.hex{position:absolute;width:150px;text-align:center;font-weight:800;font-size:25px;direction:ltr;color:rgba(255,255,255,.85)}
-.photo{position:absolute;width:200px;height:180px;border-radius:26px;background-size:cover;background-position:center;border:4px solid rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.chip{position:absolute;height:84px;border-radius:44px;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:34px;padding:0 34px;white-space:nowrap}
-
-/* composer */
-#prompt{position:absolute;right:60px;left:60px;top:205px;font-weight:700;font-size:44px;line-height:1.55;text-align:center;min-height:200px}
-#caret{display:inline-block;width:5px;height:50px;background:var(--orange);vertical-align:middle;margin-right:4px;border-radius:3px}
-#send{position:absolute;left:430px;bottom:34px;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#FFB067,var(--orange));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(242,106,27,.6)}
-
-/* slides window */
-#win{position:absolute;left:40px;top:530px;width:1000px;height:780px;border-radius:44px;transform-origin:50% 0}
-#win .bar{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;padding:0 30px;gap:18px;border-bottom:2px solid rgba(255,255,255,.12)}
-#win .bar img{width:50px;height:50px}
-#frame{position:absolute;left:30px;top:116px;width:940px;height:529px;border-radius:22px;overflow:hidden;perspective:1800px;background:#0b0f0c;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+/* hook window */
+#win{width:840px;height:640px;border-radius:34px;padding:0}
+#win .bar{height:66px;display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:1.5px solid rgba(35,28,23,.07);font-weight:800;font-size:28px;position:relative}
+#win .bar img{width:36px;height:36px}
+#win .bar .share{position:absolute;left:22px;top:13px;height:40px;padding:0 20px;border-radius:22px;background:#c2e7ff;color:#001d35;font-weight:800;font-size:22px;display:flex;align-items:center;direction:ltr}
+#frame{position:absolute;left:20px;top:86px;width:800px;height:450px;border-radius:18px;overflow:hidden;perspective:1800px;background:#0b0f0c;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+#deck{position:absolute;left:0;top:0;width:940px;height:529px;transform:scale(.85106);transform-origin:0 0}
 .gs{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;transform-origin:0% 50%}
-#thumbs{position:absolute;left:30px;right:30px;top:666px;height:92px;display:flex;justify-content:center;gap:16px;direction:ltr}
-.th{width:152px;height:86px;border-radius:12px;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06)}
-.th .inner{position:absolute;left:0;top:0;width:940px;height:529px;transform-origin:0 0;transform:scale(.1617)}
-.th.on{border-color:var(--gold);box-shadow:0 0 18px rgba(251,188,4,.7)}
-
+#thumbs{position:absolute;left:0;right:0;top:552px;height:72px;display:flex;justify-content:center;gap:14px;direction:ltr}
+.th{width:128px;height:72px;border-radius:10px;overflow:hidden;position:relative;border:2.5px solid rgba(35,28,23,.10);background:#fff}
+.th .inner{position:absolute;left:0;top:0;width:940px;height:529px;transform-origin:0 0;transform:scale(.1362)}
+.th.on{border-color:var(--o);box-shadow:0 0 0 3px rgba(242,106,27,.25)}
 /* slide designs (940x529) */
 .s-cover{background:var(--forest)}
 .s-cover .ph{position:absolute;left:0;top:0;bottom:0;width:430px;background:url(assets/photos/matcha.jpg) center/cover}
@@ -161,239 +106,98 @@ bdi{unicode-bidi:isolate}
 .s-end .sub{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:800;font-size:40px}
 .s-end .lg{position:absolute;left:435px;top:395px;width:70px;height:70px}
 
-/* comments */
-.cm{position:absolute;right:36px;left:36px;display:flex;gap:20px;align-items:flex-start}
-.av{width:72px;height:72px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px}
-.cm .who{font-weight:800;font-size:28px;color:rgba(255,255,255,.75);direction:ltr;text-align:right}
-.cm .msg{font-weight:800;font-size:38px;line-height:1.35}
-#input{position:absolute;left:24px;right:24px;bottom:24px;height:92px;border-radius:46px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;padding:0 12px 0 24px;gap:18px}
-#post{position:absolute;left:26px;top:14px;height:60px;padding:0 26px;border-radius:30px;background:var(--orange);font-weight:900;font-size:30px;display:flex;align-items:center}
 
-/* generating cards */
-.ms{position:absolute;left:20px;top:92px;width:260px;height:146px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14)}
-.ms .sk{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.05) 20%,rgba(255,255,255,.22) 40%,rgba(255,255,255,.05) 60%);background-size:300% 100%}
-.ms .sk::before{content:"";position:absolute;left:14px;top:18px;width:60%;height:16px;border-radius:8px;background:rgba(255,255,255,.16);box-shadow:0 30px 0 rgba(255,255,255,.12),0 60px 0 rgba(255,255,255,.1)}
+/* step 1 rows */
+.ai{width:840px;height:124px;border-radius:32px;display:flex;align-items:center;gap:24px;padding:0 28px}
+.ai .lt{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;box-shadow:0 4px 12px rgba(150,70,20,.10)}
+.ai .lt img{width:48px;height:48px}
+.ai .txt{flex:1}
+.ai .nm{font-weight:900;font-size:38px;line-height:1.1;direction:ltr;text-align:right}
+.ai .pth{font-weight:700;font-size:24px;color:var(--muted);margin-top:4px}
+.toggle{position:relative;width:108px;height:58px;border-radius:30px;background:#E9E1D8;flex:none}
+.toggle .fill{position:absolute;inset:0;border-radius:30px;background:var(--o);opacity:0}
+.toggle .knob{position:absolute;top:5px;right:5px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.gpt{background:#0d0d0d !important}
+.gpt img{filter:invert(1)}
+
+/* step 2 kit */
+#kit{width:840px;padding:34px;display:flex;flex-direction:column;gap:20px}
+#kit .r1{display:flex;gap:20px;height:214px}
+#klogo{width:214px;height:214px;border-radius:28px;background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:none}
+#sws{flex:1;border-radius:28px;background:rgba(255,255,255,.7);display:flex;justify-content:space-evenly;align-items:center}
+.sw{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sw i{display:block;width:96px;height:96px;border-radius:50%;box-shadow:0 8px 18px rgba(0,0,0,.14),inset 0 0 0 4px rgba(255,255,255,.8)}
+.sw span{font-weight:800;font-size:22px;direction:ltr;color:var(--muted)}
+#font{height:88px;border-radius:24px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;gap:22px;font-weight:800;font-size:30px;color:var(--muted)}
+#font b{font-weight:900;font-size:52px;color:var(--ink)}
+#photos{display:flex;gap:20px;height:168px}
+.ph{flex:1;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+
+/* step 3 */
+#swap{position:relative;width:840px;height:470px}
+#comp{position:absolute;inset:0;padding:30px 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+#comp .logos{display:flex;align-items:center;justify-content:center;gap:14px;height:52px}
+#comp .logos img{width:44px;height:44px}
+#prompt{font-weight:700;font-size:40px;line-height:1.55;text-align:center;width:100%;min-height:124px}
+#caret{display:inline-block;width:4px;height:44px;background:var(--o);vertical-align:middle;margin:0 3px;border-radius:2px}
+#lock{position:absolute;left:50%;top:268px;transform:translateX(-50%)}
+#send{width:84px;height:84px;border-radius:50%;background:var(--o);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(242,106,27,.4);margin-top:auto}
+#gen{position:absolute;inset:0;display:flex;gap:30px;justify-content:center}
+.gc{width:260px;height:470px;border-radius:32px;display:flex;flex-direction:column;align-items:center;padding:22px 18px;gap:14px}
+.gc .hd{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:28px;direction:ltr;height:44px}
+.gc .hd img{width:38px;height:38px}
+.ms{position:relative;width:224px;height:126px;border-radius:12px;overflow:hidden;background:#F1EBE4}
+.ms .sk{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 60%);background-size:300% 100%}
+.ms .sk::before{content:"";position:absolute;left:14px;top:16px;width:60%;height:14px;border-radius:7px;background:#E2D8CE;box-shadow:0 26px 0 #E7DED5,0 52px 0 #ECE4DC}
 .ms .f{position:absolute;opacity:0}
 .ms .bgf{inset:0;background:var(--forest)}
 .ms .phm{left:0;top:0;bottom:0;width:44%;background:url(assets/photos/matcha.jpg) center/cover}
-.ms .bt1{right:14px;top:34px;width:110px;height:20px;border-radius:6px;background:var(--cream);transform-origin:right}
-.ms .bt2{right:14px;top:64px;width:76px;height:12px;border-radius:6px;background:var(--matcha);transform-origin:right}
-.ms .acc{right:14px;top:88px;width:30px;height:6px;border-radius:4px;background:var(--terra);transform-origin:right}
+.ms .bt1{right:12px;top:30px;width:96px;height:18px;border-radius:6px;background:var(--cream);transform-origin:right}
+.ms .bt2{right:12px;top:56px;width:66px;height:11px;border-radius:6px;background:var(--matcha);transform-origin:right}
+.ms .acc{right:12px;top:78px;width:28px;height:6px;border-radius:4px;background:var(--terra);transform-origin:right}
 .ms .bgc{inset:0;background:var(--cream)}
-.ms .bt3{right:14px;top:12px;width:90px;height:14px;border-radius:6px;background:var(--forest);transform-origin:right}
-.ms .st{top:42px;width:70px;height:86px;border-radius:10px;background:var(--forest)}
-.ms .st::after{content:"";position:absolute;left:14px;right:14px;top:20px;height:14px;border-radius:5px;background:var(--matcha)}
-.ms .s1{right:14px}.ms .s2{right:95px}.ms .s3{right:176px}
-.gst{text-align:center;font-weight:800;font-size:24px;color:rgba(255,255,255,.85);white-space:nowrap}
-.gbar{left:30px;right:30px;top:456px;height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
-.gbar i{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:8px;background:linear-gradient(270deg,#FFB067,var(--orange))}
-.gex{left:30px;right:30px;top:486px;height:54px;border-radius:28px;background:rgba(251,188,4,.16);border:2px solid rgba(251,188,4,.75);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:24px;opacity:0;direction:ltr}
-.gex img{width:28px;height:28px;filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)}
-#cursor{position:absolute;left:0;top:0;width:84px;height:84px;opacity:0;z-index:50;pointer-events:none}
-#ripple{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;border:5px solid rgba(255,255,255,.9);opacity:0;z-index:49}
-#fx{position:absolute;inset:0;z-index:40;pointer-events:none}
+.ms .bt3{right:12px;top:10px;width:80px;height:12px;border-radius:6px;background:var(--forest);transform-origin:right}
+.ms .st{top:36px;width:60px;height:76px;border-radius:9px;background:var(--forest)}
+.ms .st::after{content:"";position:absolute;left:12px;right:12px;top:16px;height:12px;border-radius:5px;background:var(--matcha)}
+.ms .s1{right:12px}.ms .s2{right:82px}.ms .s3{right:152px}
+.gst{font-weight:800;font-size:22px;color:var(--muted);white-space:nowrap;height:30px;text-align:center}
+.gbar{position:relative;width:200px;height:10px;border-radius:6px;background:#EFE6DC;overflow:hidden}
+.gbar i{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(270deg,var(--o2),var(--o))}
+.gex{height:46px;padding:0 16px;border-radius:24px;background:#fff;border:2px solid var(--o);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;opacity:0;direction:ltr;color:var(--ink)}
+.gex img{width:24px;height:24px}
+
+/* CTA */
+#cbox{width:840px;height:430px;padding:28px 34px;display:flex;flex-direction:column;gap:18px}
+#cbox .hd{font-weight:800;font-size:28px;color:var(--muted);text-align:center}
+.cm{display:flex;gap:18px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#fff}
+.cm .who{font-weight:800;font-size:24px;color:var(--muted);direction:ltr;text-align:right}
+.cm .msg{font-weight:800;font-size:34px;line-height:1.3}
+#input{margin-top:auto;height:84px;border-radius:42px;background:#fff;border:2px solid #EFE4D8;display:flex;align-items:center;padding:0 12px 0 22px;gap:16px}
+#post{height:58px;padding:0 26px;border-radius:30px;background:var(--o);color:#fff;font-weight:900;font-size:28px;display:flex;align-items:center}
+#slidepill{height:118px;padding:0 44px;border-radius:60px;background:var(--o);color:#fff;font-weight:900;font-size:76px;display:inline-flex;align-items:center;box-shadow:0 16px 40px rgba(242,106,27,.4);vertical-align:middle;direction:ltr}
+
+#cursor{position:absolute;left:0;top:0;width:76px;height:76px;opacity:0;z-index:50;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+#ripple{position:absolute;left:0;top:0;width:110px;height:110px;border-radius:50%;border:4px solid var(--o);opacity:0;z-index:49}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensdefs"></defs></svg>
 <div id="stage">
-  <div id="bg">
-    <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div class="blob" id="b4"></div>
-    <div class="blob" id="bR"></div><div class="blob" id="bG"></div>
-  </div>
+  <div id="paper"><div class="glow" id="b1"></div><div class="glow" id="b2"></div><div class="glow" id="b3"></div></div>
   <div id="grid"></div>
-  <div id="margin"></div>
-  <svg id="rings" viewBox="0 0 1080 140"></svg>
-  <canvas id="grain" width="256" height="256"></canvas>
-  <div id="tint"></div>
+  <div id="marks"><i></i><i></i><i></i></div>
+  <div id="ribbon"></div>
+  <div id="grain"></div>
 
   <div id="world" class="abs" style="inset:0;perspective:2200px">
 
-  <!-- ============ S1 HOOK ============ -->
-  <div class="scene" id="s1"><div class="sh" style="position:absolute;inset:0;transform:translateY(40px);transform-style:preserve-3d">
-    <div class="abs h-m" id="k1" style="left:60px;right:60px;top:300px;font-size:60px">
-      <span class="w">وصّل</span> <span class="w">أي</span> <span class="w">واحد</span> <span class="w">من</span> <span class="w">هدول</span> <span class="w emoji">👇</span>
-    </div>
-    <svg class="abs" id="wires" style="left:0;top:0" width="1080" height="1920">
-      <defs>
-        <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#FBBC04"/></linearGradient>
-      </defs>
-      <path id="w1" d="M860 735 C860 830 610 800 560 905" fill="none" stroke="url(#wg)" stroke-width="7" stroke-linecap="round"/>
-      <path id="w2" d="M540 735 L540 905" fill="none" stroke="url(#wg)" stroke-width="7" stroke-linecap="round"/>
-      <path id="w3" d="M220 735 C220 830 470 800 520 905" fill="none" stroke="url(#wg)" stroke-width="7" stroke-linecap="round"/>
-    </svg>
-    <div class="tile glass lens" id="t1" style="left:755px;top:420px"><div class="chatgpt-bg"><img src="assets/logos/chatgpt.svg"></div></div>
-    <div class="tile glass lens" id="t2" style="left:435px;top:420px"><img src="assets/logos/claude.svg"></div>
-    <div class="tile glass lens" id="t3" style="left:115px;top:420px"><img src="assets/logos/gemini.svg"></div>
-    <div class="abs tlab" id="l1" style="left:715px;top:648px">ChatGPT</div>
-    <div class="abs tlab" id="l2" style="left:395px;top:648px">Claude</div>
-    <div class="abs tlab" id="l3" style="left:75px;top:648px">Gemini</div>
-    <div class="tile glass lens" id="tS" style="left:420px;top:905px;width:240px;height:240px;border-radius:64px"><img src="assets/logos/googleslides.svg" style="width:128px;height:128px;filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%) drop-shadow(0 0 22px rgba(251,188,4,.7))"></div>
-    <div class="abs h-l" id="k2" style="left:40px;right:40px;top:1168px;font-size:82px">
-      <span class="w">مع</span> <span class="w hl" style="--hlc:#FBBC04;color:#1a1300"><bdi>Google Slides</bdi></span>
-    </div>
-    <div class="abs h-m" id="k3" style="left:110px;width:860px;top:1300px;font-size:58px">
-      <span class="w">واعمل</span> <span class="w">سلايدات</span> <span class="w">تبهر</span>
-      <span id="slot" class="w"><span class="list grad-o"><div>مديرك</div><div>زبونك</div><div>أي حدا</div></span></span>
-    </div>
-    <div class="abs h-l" id="k4" style="left:110px;width:860px;top:1400px;font-size:76px">
-      <span class="w">بـ</span><span class="w hl" style="--hlc:var(--orange)">5 دقايق</span> <span class="w">بس</span> <span class="w emoji">⏱️</span>
-    </div>
-  </div>
-  </div>
-
-  <!-- ============ S2 PAIN ============ -->
-  <div class="scene" id="s2"><div class="sh" style="position:absolute;inset:0;transform:translateY(90px);transform-style:preserve-3d">
-    <div id="ugly">
-      <div class="ph" style="height:170px;font-size:56px">Click to add title</div>
-      <div class="ph" style="height:130px;margin-top:28px;font-size:32px">Click to add text</div>
-    </div>
-    <div id="clock" class="glass lens"><div class="face"></div>
-      <div class="hand" id="hh" style="width:10px;height:58px;margin-left:-5px"></div>
-      <div class="hand" id="mh" style="width:6px;height:82px;margin-left:-3px;background:#FF6B6B"></div>
-      <div class="abs" style="left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff"></div>
-      <div class="tm" id="ctm">11:48 PM</div>
-    </div>
-    <div class="abs h-l" id="p1" style="left:60px;right:60px;top:1010px;font-size:70px">
-      <span class="w">ساعات</span> <span class="w">وإنت</span> <span class="w">بتصمم…</span>
-    </div>
-    <div class="abs h-l" id="p2" style="left:110px;width:860px;top:1110px;font-size:70px">
-      <span class="w">والنتيجة؟</span> <span class="w">سلايد</span> <span class="w hl" style="--hlc:var(--red)">ممل</span> <span class="w emoji">🥱</span>
-    </div>
-    <div class="abs glass" id="boss" style="left:160px;width:760px;top:1260px;height:150px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 30px;text-align:center">
-      <div class="av" style="background:linear-gradient(135deg,#475569,#1e293b);font-size:40px"><span class="emoji">👔</span></div>
-      <div><div style="font-weight:800;font-size:28px;color:rgba(255,255,255,.7)">مديرك</div><div style="font-weight:900;font-size:44px">«هاد كل إشي؟» <span class="emoji">😐</span></div></div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ============ S3 SOLUTION ============ -->
-  <div class="scene" id="s3"><div class="sh" style="position:absolute;inset:0;transform:translateY(240px);transform-style:preserve-3d">
-    <div class="abs h-xl" id="q1" style="left:40px;right:40px;top:520px;font-size:112px">
-      <span class="w">هيك</span> <span class="w grad-o">بتعملها</span>
-    </div>
-    <div class="abs h-xl" id="q2" style="left:40px;right:40px;top:660px;font-size:100px">
-      <span class="w">بـ3</span> <span class="w">خطوات</span> <span class="w emoji">👇</span>
-    </div>
-    <div class="abs" id="q3" style="left:60px;right:60px;top:860px;display:flex;justify-content:center;gap:22px">
-      <div class="chip glass w" style="position:relative"><span class="grad-o" style="font-weight:900">1</span>وصّل</div>
-      <div class="chip glass w" style="position:relative"><span class="grad-o" style="font-weight:900">2</span>جهّز</div>
-      <div class="chip glass w" style="position:relative"><span class="grad-o" style="font-weight:900">3</span>اكتب</div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ============ S4 STEP 1 ============ -->
-  <div class="scene" id="s4"><div class="sh" style="position:absolute;inset:0;transform:translateY(100px);transform-style:preserve-3d">
-    <div class="stephead" id="h4"><div class="num glass lens"><span>1</span></div><div><div class="t1">وصّل حسابك على Google</div><div class="t2">مرة وحدة بس، وبتضل مربوطة</div></div></div>
-    <div class="row glass" id="r1" style="top:580px"><div class="lt" style="background:#0d0d0d"><img src="assets/logos/chatgpt.svg" style="filter:invert(1)"></div><div><div class="nm">ChatGPT</div><div class="pth"><bdi dir="ltr">Settings › Apps › Google Drive</bdi></div></div><div class="toggle"><div class="fill"></div><div class="knob"></div></div><div class="check">✓</div></div>
-    <div class="row glass" id="r2" style="top:756px"><div class="lt"><img src="assets/logos/claude.svg"></div><div><div class="nm">Claude</div><div class="pth"><bdi dir="ltr">Settings › Connectors › Google Drive</bdi></div></div><div class="toggle"><div class="fill"></div><div class="knob"></div></div><div class="check">✓</div></div>
-    <div class="row glass" id="r3" style="top:932px"><div class="lt"><img src="assets/logos/gemini.svg"></div><div><div class="nm">Gemini</div><div class="pth">مربوط تلقائياً مع حساب Google</div></div><div class="toggle"><div class="fill"></div><div class="knob"></div></div><div class="check">✓</div></div>
-    <div class="chip glass" id="drive" style="left:240px;width:600px;top:1140px"><img src="assets/logos/googledrive.svg" style="width:40px;height:40px;filter:invert(1)"> <bdi>Google Drive</bdi> متصل <span style="color:var(--green)">✓</span></div>
-  </div>
-  </div>
-
-  <!-- ============ S5 STEP 2 ============ -->
-  <div class="scene" id="s5"><div class="sh" style="position:absolute;inset:0;transform:translateY(100px);transform-style:preserve-3d">
-    <div class="stephead" id="h5"><div class="num glass lens"><span>2</span></div><div><div class="t1">جهّز الـBrand Kit تبعك</div><div class="t2">لوغو • ألوان • خط • صور</div></div></div>
-    <div class="abs glass" id="kit" style="left:60px;top:570px;width:960px;height:582px">
-      <div class="abs glass" id="klogo" style="right:50px;top:50px;width:260px;height:272px;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-        <svg width="130" height="130" viewBox="0 0 100 100" class="bloom"></svg>
-        <div style="font-weight:900;font-size:36px;color:var(--cream);direction:ltr">Bloom Café</div>
-      </div>
-      <div class="swatch" id="sw1" style="left:50px;top:50px;background:#1F3D2B"></div>
-      <div class="swatch" id="sw2" style="left:190px;top:50px;background:#8DB255"></div>
-      <div class="swatch" id="sw3" style="left:330px;top:50px;background:#F6EFE3"></div>
-      <div class="swatch" id="sw4" style="left:470px;top:50px;background:#D9683C"></div>
-      <div class="hex" id="hx1" style="left:31px;top:172px">#1F3D2B</div>
-      <div class="hex" id="hx2" style="left:171px;top:172px">#8DB255</div>
-      <div class="hex" id="hx3" style="left:311px;top:172px">#F6EFE3</div>
-      <div class="hex" id="hx4" style="left:451px;top:172px">#D9683C</div>
-      <div class="abs" id="font" style="left:50px;top:222px;width:540px;height:100px;border-radius:26px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;padding:0 28px">
-        <div style="font-weight:900;font-size:60px;line-height:1">Aa أب</div><div style="font-weight:800;font-size:30px;color:rgba(255,255,255,.75)">الخط: <bdi>Cairo</bdi></div>
-      </div>
-      <div class="photo" id="ph1" style="left:50px;top:352px;background-image:url(assets/photos/coppa.jpg)"></div>
-      <div class="photo" id="ph2" style="left:270px;top:352px;background-image:url(assets/photos/matcha.jpg)"></div>
-      <div class="photo" id="ph3" style="left:490px;top:352px;background-image:url(assets/photos/beans.jpg)"></div>
-      <div class="photo" id="ph4" style="left:710px;top:352px;background-image:url(assets/photos/shop1.jpg)"></div>
-    </div>
-    <div class="chip glass" id="attach" style="left:220px;width:640px;top:1200px"><span class="emoji">📎</span> <bdi>Brand Kit</bdi> · 7 ملفات جاهزة</div>
-  </div>
-  </div>
-
-  <!-- ============ S6 STEP 3 ============ -->
-  <div class="scene" id="s6"><div class="sh" style="position:absolute;inset:0;transform:translateY(100px);transform-style:preserve-3d">
-    <div class="stephead" id="h6"><div class="num glass lens"><span>3</span></div><div><div class="t1">اكتب البرومبت</div><div class="t2">وخلّيه يشتغل عنك</div></div></div>
-    <div class="abs glass" id="comp" style="left:60px;top:570px;width:960px;height:560px">
-      <div class="abs" style="left:0;right:0;top:30px;display:flex;align-items:center;justify-content:center;gap:14px">
-        <div class="chatgpt-bg" style="width:56px;height:56px"><img src="assets/logos/chatgpt.svg" style="width:36px;height:36px"></div>
-        <img src="assets/logos/claude.svg" style="width:52px;height:52px">
-        <img src="assets/logos/gemini.svg" style="width:52px;height:52px">
-        <div style="font-weight:800;font-size:28px;color:rgba(255,255,255,.7);margin-right:8px">اختار اللي بتحبه</div>
-      </div>
-      <div class="chip" style="left:290px;width:380px;top:110px;height:68px;font-size:28px;background:rgba(242,106,27,.18);border:2px solid rgba(242,106,27,.55);padding:0 24px"><span class="emoji">📎</span> <bdi>Brand Kit</bdi> · 7 ملفات</div>
-      <div id="prompt"><span id="ptxt"></span><span id="ptxt2" style="filter:blur(10px);opacity:.85"></span><span id="caret"></span></div>
-      <div class="chip" id="lock" style="left:150px;width:660px;top:300px;height:84px;background:rgba(10,12,24,.72);border:2px solid rgba(242,106,27,.85);box-shadow:0 0 40px rgba(242,106,27,.4);font-size:32px"><span class="emoji">🔒</span> البرومبت الكامل بيوصلك عالخاص</div>
-      <div id="send"><svg width="50" height="50" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ============ SG GENERATING ============ -->
-  <div class="scene" id="sg"><div class="sh" style="position:absolute;inset:0;transform:translateY(100px);transform-style:preserve-3d">
-    <div class="abs h-l" id="gt" style="left:60px;right:60px;top:345px;font-size:66px">
-      <span class="w">شوف</span> <span class="w">كيف</span> <span class="w grad-o">بيصمّمها</span> <span class="w emoji">👀</span>
-    </div>
-      <div class="abs glass gc" id="gc1" style="left:50px;top:470px;width:300px;height:560px;border-radius:36px">
-        <div class="abs" style="left:0;right:0;top:22px;display:flex;align-items:center;justify-content:center;gap:12px"><div class="chatgpt-bg" style="width:46px;height:46px"><img src="assets/logos/chatgpt.svg" style="width:30px;height:30px"></div><div style="font-weight:900;font-size:30px;direction:ltr">ChatGPT</div></div>
-        <div class="ms" id="m1a"><div class="sk"></div><div class="f bgf"></div><div class="f phm"></div><div class="f bt1"></div><div class="f bt2"></div><div class="f acc"></div></div>
-        <div class="ms" id="m1b" style="top:252px"><div class="sk"></div><div class="f bgc"></div><div class="f st s1"></div><div class="f st s2"></div><div class="f st s3"></div><div class="f bt3"></div></div>
-        <div class="abs gst" id="st1" style="left:10px;right:10px;top:408px">…</div>
-        <div class="abs gbar"><i id="pb1"></i></div>
-        <div class="abs gex" id="ex1"><img src="assets/logos/googleslides.svg"><bdi>Google Slides</bdi> ↗</div>
-      </div>
-      <div class="abs glass gc" id="gc2" style="left:390px;top:470px;width:300px;height:560px;border-radius:36px">
-        <div class="abs" style="left:0;right:0;top:22px;display:flex;align-items:center;justify-content:center;gap:12px"><img src="assets/logos/claude.svg" style="width:44px;height:44px"><div style="font-weight:900;font-size:30px;direction:ltr">Claude</div></div>
-        <div class="ms" id="m2a"><div class="sk"></div><div class="f bgf"></div><div class="f phm"></div><div class="f bt1"></div><div class="f bt2"></div><div class="f acc"></div></div>
-        <div class="ms" id="m2b" style="top:252px"><div class="sk"></div><div class="f bgc"></div><div class="f st s1"></div><div class="f st s2"></div><div class="f st s3"></div><div class="f bt3"></div></div>
-        <div class="abs gst" id="st2" style="left:10px;right:10px;top:408px">…</div>
-        <div class="abs gbar"><i id="pb2"></i></div>
-        <div class="abs gex" id="ex2"><img src="assets/logos/googleslides.svg"><bdi>Google Slides</bdi> ↗</div>
-      </div>
-      <div class="abs glass gc" id="gc3" style="left:730px;top:470px;width:300px;height:560px;border-radius:36px">
-        <div class="abs" style="left:0;right:0;top:22px;display:flex;align-items:center;justify-content:center;gap:12px"><img src="assets/logos/gemini.svg" style="width:44px;height:44px"><div style="font-weight:900;font-size:30px;direction:ltr">Gemini</div></div>
-        <div class="ms" id="m3a"><div class="sk"></div><div class="f bgf"></div><div class="f phm"></div><div class="f bt1"></div><div class="f bt2"></div><div class="f acc"></div></div>
-        <div class="ms" id="m3b" style="top:252px"><div class="sk"></div><div class="f bgc"></div><div class="f st s1"></div><div class="f st s2"></div><div class="f st s3"></div><div class="f bt3"></div></div>
-        <div class="abs gst" id="st3" style="left:10px;right:10px;top:408px">…</div>
-        <div class="abs gbar"><i id="pb3"></i></div>
-        <div class="abs gex" id="ex3"><img src="assets/logos/googleslides.svg"><bdi>Google Slides</bdi> ↗</div>
-      </div>
-  </div>
-  </div>
-
-  <!-- ============ S7 RESULT ============ -->
-  <div class="scene" id="s7"><div class="sh" style="position:absolute;inset:0;transform:translateY(60px);transform-style:preserve-3d">
-    <div class="abs h-l" id="ha1" style="left:40px;right:40px;top:270px;font-size:80px">
-      <span class="w">عروض</span> <span class="w">وبروبوزالات</span> <span class="w">بتبهر</span>
-    </div>
-    <div class="abs h-m" id="ha2" style="left:40px;right:40px;top:388px;font-size:60px">
-      <span id="slot2" class="w"><span class="list grad-o"><div>زبونك</div><div>مديرك</div><div>الرعاة</div></span></span> <span class="w">بدقايق</span> <span class="w emoji">⚡</span>
-    </div>
-    <div class="abs" id="hb1" style="left:40px;right:40px;top:282px;display:flex;justify-content:center;gap:18px">
-      <div class="chip glass w" style="position:relative;height:88px;font-size:34px;padding:0 26px;direction:ltr"><div class="chatgpt-bg" style="width:50px;height:50px"><img src="assets/logos/chatgpt.svg" style="width:32px;height:32px"></div>ChatGPT</div>
-      <div class="chip glass w" style="position:relative;height:88px;font-size:34px;padding:0 26px;direction:ltr"><img src="assets/logos/claude.svg" style="width:46px;height:46px">Claude</div>
-      <div class="chip glass w" style="position:relative;height:88px;font-size:34px;padding:0 26px;direction:ltr"><img src="assets/logos/gemini.svg" style="width:46px;height:46px">Gemini</div>
-    </div>
-    <div class="abs h-m" id="hb2" style="left:40px;right:40px;top:394px;font-size:60px">
-      <span class="w">+</span> <span class="w hl" style="--hlc:#FBBC04;color:#1a1300"><bdi>Google Slides</bdi></span>
-    </div>
-    <div id="win" class="glass dark">
-      <div class="bar">
-        <img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)">
-        <div style="font-weight:800;font-size:32px"><bdi>Bloom Café</bdi> — خطة 2027</div>
-        <div style="margin-right:auto;height:54px;padding:0 26px;border-radius:30px;background:#c2e7ff;color:#001d35;font-weight:800;font-size:26px;display:flex;align-items:center;direction:ltr">Share</div>
-      </div>
-      <div id="frame">
+  <!-- ============ HOOK: result ============ -->
+  <div class="scene" id="s1"><div class="stack" style="gap:22px">
+    <div class="t-xl" id="h1"><span class="w">عرضك</span> <span class="w">جاهز</span></div>
+    <div class="t-xl" id="h2" style="font-size:104px;margin-top:-14px"><span class="w">بـ</span><span class="w mk">5 دقايق</span></div>
+    <div id="win" class="glass">
+      <div class="bar"><img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)"><span><bdi>Bloom Café</bdi> — خطة 2027</span><div class="share">Share</div></div>
+      <div id="frame"><div id="deck">
         <div class="gs s-cover" id="g1"><div class="ph"></div><svg class="lg bloom" viewBox="0 0 100 100"></svg><div class="ttl">Bloom Café</div><div class="sub">خطة النمو 2027</div><div class="bar2"></div><div class="foot">عرض للمستثمرين • كانون الأول</div></div>
         <div class="gs s-stats" id="g2"><div class="ttl">أرقامنا بـ 2026</div><svg class="lg bloom" viewBox="0 0 100 100"></svg>
           <div class="stat" style="right:50px"><div class="v" id="v1">+38%</div><div class="k">نمو بالمبيعات</div><div class="bar3"><i id="b31" style="width:0"></i></div></div>
@@ -406,69 +210,107 @@ bdi{unicode-bidi:isolate}
           <div class="mc" style="right:622px"><div class="im" style="background-image:url(assets/photos/beans.jpg)"></div><div class="cap">قهوة مختصة</div></div>
         </div>
         <div class="gs s-place" id="g4"><div class="im"></div><div class="ov"></div><div class="qm">”</div><div class="q">مكان بتحسّ فيه إنك بالبيت</div><div class="bar2"></div></div>
-      </div>
+      </div></div>
       <div id="thumbs"></div>
     </div>
-    <div class="abs glass" id="client" style="left:160px;width:760px;top:1205px;height:150px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 30px;text-align:center">
-      <div class="av" style="background:linear-gradient(135deg,#22C55E,#15803d);font-size:40px"><span class="emoji">🤝</span></div>
-      <div><div style="font-weight:800;font-size:28px;color:rgba(255,255,255,.7)">الزبون</div><div style="font-weight:900;font-size:44px">«واو! مين صمّم هاد؟» <span class="emoji">😍</span></div></div>
-    </div>
-    <div class="abs h-m" id="tag7" style="left:110px;width:860px;top:1385px;font-size:60px">
-      <span class="w">بألوانك.</span> <span class="w">بلوغوك.</span> <span class="w grad-o">بصورك.</span>
-    </div>
-  </div>
-  </div>
-
-  <!-- ============ SA AFTER ============ -->
-  <div class="scene" id="sa"><div class="sh" style="position:absolute;inset:0;transform:translateY(80px);transform-style:preserve-3d">
-    <div class="abs" id="aBefore" style="left:220px;top:330px;width:640px;height:360px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)"><div class="abs" style="left:0;top:0;width:840px;height:472px;transform:scale(.7619);transform-origin:0 0;background:#fff;border-radius:10px;font-family:Arial,Helvetica,sans-serif;direction:ltr;padding:60px"><div style="border:3px dashed #c4c7cc;color:#9aa0a6;display:flex;align-items:center;justify-content:center;height:170px;font-size:56px">Click to add title</div><div style="border:3px dashed #c4c7cc;color:#9aa0a6;display:flex;align-items:center;justify-content:center;height:130px;margin-top:28px;font-size:32px">Click to add text</div></div></div>
-    <div class="chip glass" id="aB" style="left:340px;width:400px;top:640px;height:76px;font-size:32px;border-color:rgba(255,59,59,.8)"><span style="color:#FF6B6B">✕</span> قبل · 3 ساعات</div>
-    <div class="abs" id="aAfter" style="left:220px;top:800px;width:640px;height:360px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 3px rgba(34,197,94,.75);direction:ltr"><div class="gs s-cover" style="transform:scale(.6809);transform-origin:0 0;width:940px;height:529px;right:auto"><div class="ph"></div><svg class="lg bloom" viewBox="0 0 100 100"></svg><div class="ttl">Bloom Café</div><div class="sub">خطة النمو 2027</div><div class="bar2"></div><div class="foot">عرض للمستثمرين • كانون الأول</div></div></div>
-    <div class="chip glass" id="aA" style="left:340px;width:400px;top:1110px;height:76px;font-size:32px;border-color:rgba(34,197,94,.85)"><span style="color:#4ade80">✓</span> بعد · 5 دقايق</div>
-    <div class="abs h-l" id="aT" style="left:110px;width:860px;top:1250px;font-size:66px">
-      <span class="w">نفس</span> <span class="w">الشغل…</span> <span class="w grad-o">بفرق</span> <span class="w grad-o">كبير</span>
+    <div class="row" id="for" style="gap:14px">
+      <div class="pill glass w">لزبونك</div><div class="pill glass w">لمديرك</div><div class="pill glass w">للرعاة</div><div class="pill glass w">لأي حدا</div>
     </div>
   </div></div>
 
-  <!-- ============ S8 CTA ============ -->
-  <div class="scene" id="s8"><div class="sh" style="position:absolute;inset:0;transform:translateY(130px);transform-style:preserve-3d">
-    <div class="abs h-xl" id="c1" style="left:40px;right:40px;top:300px;font-size:92px">
-      <span class="w">بدك</span> <span class="w">الطريقة</span> <span class="w">كاملة</span>
+  <!-- ============ STEP 1 ============ -->
+  <div class="scene" id="s2"><div class="stack">
+    <div class="pill o" id="p1"><span class="n">1</span>الخطوة الأولى</div>
+    <div class="t-l" id="t1"><span class="w">وصّل</span> <span class="w or">الـAI</span> <span class="w">مع</span> <span class="w"><bdi>Google Slides</bdi></span></div>
+    <div class="row" style="flex-direction:column;gap:16px">
+      <div class="ai glass" id="r1"><div class="lt gpt"><img src="assets/logos/chatgpt.svg"></div><div class="txt"><div class="nm">ChatGPT</div><div class="pth"><bdi dir="ltr">Settings › Apps › Google Drive</bdi></div></div><div class="toggle"><div class="fill"></div><div class="knob"></div></div></div>
+      <div class="ai glass" id="r2"><div class="lt"><img src="assets/logos/claude.svg"></div><div class="txt"><div class="nm">Claude</div><div class="pth"><bdi dir="ltr">Settings › Connectors › Google Drive</bdi></div></div><div class="toggle"><div class="fill"></div><div class="knob"></div></div></div>
+      <div class="ai glass" id="r3"><div class="lt"><img src="assets/logos/gemini.svg"></div><div class="txt"><div class="nm">Gemini</div><div class="pth">مربوط تلقائياً مع حساب Google</div></div><div class="toggle"><div class="fill"></div><div class="knob"></div></div></div>
     </div>
-    <div class="abs h-xl" id="c2" style="left:40px;right:40px;top:418px;font-size:92px">
-      <span class="w">والبرومبتات؟</span> <span class="w emoji">🤔</span>
+    <div class="pill glass" id="ok1"><img src="assets/logos/googleslides.svg" style="width:34px;height:34px;filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)"><bdi>Google Slides</bdi> متصل <span style="color:var(--green)">✓</span></div>
+  </div></div>
+
+  <!-- ============ STEP 2 ============ -->
+  <div class="scene" id="s3"><div class="stack">
+    <div class="pill o" id="p2"><span class="n">2</span>الخطوة الثانية</div>
+    <div class="t-l" id="t2"><span class="w">جهّز</span> <span class="w or">الـBrand Kit</span> <span class="w">تبعك</span></div>
+    <div id="kit" class="glass">
+      <div class="r1">
+        <div id="sws">
+          <div class="sw" id="sw1"><i style="background:#1F3D2B"></i><span>#1F3D2B</span></div>
+          <div class="sw" id="sw2"><i style="background:#8DB255"></i><span>#8DB255</span></div>
+          <div class="sw" id="sw3"><i style="background:#F6EFE3"></i><span>#F6EFE3</span></div>
+          <div class="sw" id="sw4"><i style="background:#D9683C"></i><span>#D9683C</span></div>
+        </div>
+        <div id="klogo"><svg width="110" height="110" viewBox="0 0 100 100" class="bloom"></svg><div style="font-weight:900;font-size:28px;color:var(--cream);direction:ltr">Bloom Café</div></div>
+      </div>
+      <div id="font"><b>Aa أب</b><span>الخط: <bdi>Cairo</bdi></span></div>
+      <div id="photos">
+        <div class="ph" id="ph1" style="background-image:url(assets/photos/coppa.jpg)"></div>
+        <div class="ph" id="ph2" style="background-image:url(assets/photos/matcha.jpg)"></div>
+        <div class="ph" id="ph3" style="background-image:url(assets/photos/beans.jpg)"></div>
+        <div class="ph" id="ph4" style="background-image:url(assets/photos/shop1.jpg)"></div>
+      </div>
     </div>
-    <div class="abs glass" id="cbox" style="left:60px;top:600px;width:960px;height:480px">
-      <div class="abs" style="right:36px;top:24px;font-weight:800;font-size:30px;color:rgba(255,255,255,.7)">التعليقات <span class="emoji">💬</span></div>
-      <div class="cm" id="cm0" style="top:88px"><div class="av" style="background:linear-gradient(135deg,#a855f7,#ec4899)">S</div><div><div class="who">sara.designs</div><div class="msg">جرّبتها ونجحت معي <span class="emoji">🔥</span></div></div></div>
-      <div class="cm" id="cm1" style="top:200px"><div class="av" style="background:linear-gradient(135deg,#38bdf8,#6366f1)">إ</div><div><div class="who">إنت</div><div class="msg" style="direction:ltr;text-align:right;color:var(--orange2);font-size:44px">slide</div></div><div class="abs emoji" id="heart" style="left:0;top:16px;font-size:44px">❤️</div></div>
-      <div class="cm" id="cm2" style="top:300px;right:128px"><div class="av" style="width:60px;height:60px;font-size:28px;background:linear-gradient(135deg,#FFB067,var(--orange))">M</div><div><div class="who">Mo Made This</div><div class="msg" style="font-size:34px">بعتّلك البرومبتات عالخاص <span class="emoji">📩</span></div></div></div>
-      <div id="input"><div class="av" style="width:62px;height:62px;font-size:28px;background:linear-gradient(135deg,#38bdf8,#6366f1)">إ</div><div style="font-weight:800;font-size:40px;direction:ltr;flex:1;text-align:right"><span id="ctxt"></span><span id="ccaret" style="display:inline-block;width:4px;height:44px;background:#fff;vertical-align:middle;margin-left:3px"></span></div><div id="post">نشر</div></div>
+    <div class="pill glass" id="ok2">لوغو • ألوان • خط • صور <span style="color:var(--green)">✓</span></div>
+  </div></div>
+
+  <!-- ============ STEP 3 ============ -->
+  <div class="scene" id="s4"><div class="stack">
+    <div class="pill o" id="p3"><span class="n">3</span>الخطوة الثالثة</div>
+    <div class="t-l" id="t3"><span class="w">اكتب</span> <span class="w or">البرومبت</span></div>
+    <div id="swap">
+      <div id="comp" class="glass">
+        <div class="logos"><div class="lt gpt" style="width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center"><img src="assets/logos/chatgpt.svg" style="width:32px;height:32px"></div><img src="assets/logos/claude.svg"><img src="assets/logos/gemini.svg"></div>
+        <div class="pill" style="height:56px;font-size:26px;background:var(--o-tint);border:2px solid var(--o-soft);color:var(--ink)"><span class="emoji">📎</span> <bdi>Brand Kit</bdi> · 7 ملفات</div>
+        <div id="prompt"><span id="ptxt"></span><span id="ptxt2" style="filter:blur(9px);opacity:.8"></span><span id="caret"></span></div>
+        <div class="pill" id="lock" style="background:var(--ink);color:#fff;font-size:28px;height:62px"><span class="emoji">🔒</span> البرومبت الكامل بيوصلك عالخاص</div>
+        <div id="send"><svg width="42" height="42" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div id="gen">
+        <div class="gc glass" id="gc1"><div class="hd"><div class="gpt" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center"><img src="assets/logos/chatgpt.svg" style="width:24px;height:24px"></div>ChatGPT</div>
+          <div class="ms" id="m1a"><div class="sk"></div><div class="f bgf"></div><div class="f phm"></div><div class="f bt1"></div><div class="f bt2"></div><div class="f acc"></div></div>
+          <div class="ms" id="m1b"><div class="sk"></div><div class="f bgc"></div><div class="f st s1"></div><div class="f st s2"></div><div class="f st s3"></div><div class="f bt3"></div></div>
+          <div class="gst" id="st1">…</div><div class="gbar"><i id="pb1"></i></div>
+          <div class="gex" id="ex1"><img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)"><bdi>Google Slides</bdi> ✓</div>
+        </div>
+        <div class="gc glass" id="gc2"><div class="hd"><img src="assets/logos/claude.svg">Claude</div>
+          <div class="ms" id="m2a"><div class="sk"></div><div class="f bgf"></div><div class="f phm"></div><div class="f bt1"></div><div class="f bt2"></div><div class="f acc"></div></div>
+          <div class="ms" id="m2b"><div class="sk"></div><div class="f bgc"></div><div class="f st s1"></div><div class="f st s2"></div><div class="f st s3"></div><div class="f bt3"></div></div>
+          <div class="gst" id="st2">…</div><div class="gbar"><i id="pb2"></i></div>
+          <div class="gex" id="ex2"><img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)"><bdi>Google Slides</bdi> ✓</div>
+        </div>
+        <div class="gc glass" id="gc3"><div class="hd"><img src="assets/logos/gemini.svg">Gemini</div>
+          <div class="ms" id="m3a"><div class="sk"></div><div class="f bgf"></div><div class="f phm"></div><div class="f bt1"></div><div class="f bt2"></div><div class="f acc"></div></div>
+          <div class="ms" id="m3b"><div class="sk"></div><div class="f bgc"></div><div class="f st s1"></div><div class="f st s2"></div><div class="f st s3"></div><div class="f bt3"></div></div>
+          <div class="gst" id="st3">…</div><div class="gbar"><i id="pb3"></i></div>
+          <div class="gex" id="ex3"><img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)"><bdi>Google Slides</bdi> ✓</div>
+        </div>
+      </div>
     </div>
-    <div class="abs h-l" id="c3" style="left:110px;width:860px;top:1150px;font-size:74px">
-      <span class="w">اكتب</span> <span class="w chip glass lens" id="slidepill" style="position:relative;display:inline-flex;height:112px;font-size:70px;padding:0 40px;vertical-align:middle;border-color:rgba(242,106,27,.8);box-shadow:0 0 50px rgba(242,106,27,.55),inset 0 2px 0 rgba(255,255,255,.4)"><bdi>slide</bdi></span> <span class="w emoji">👇</span>
+    <div class="pill glass" id="ok3"><img src="assets/logos/googleslides.svg" style="width:34px;height:34px;filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)">جاهز على <bdi>Google Slides</bdi> <span style="color:var(--green)">✓</span></div>
+  </div></div>
+
+  <!-- ============ CTA ============ -->
+  <div class="scene" id="s5"><div class="stack">
+    <div class="t-l" id="c1" style="font-size:80px"><span class="w">بدك</span> <span class="w">الطريقة</span> <span class="w">كاملة</span><br><span class="w or">والبرومبتات؟</span></div>
+    <div id="cbox" class="glass">
+      <div class="hd">التعليقات</div>
+      <div class="cm" id="cm0"><div class="av" style="background:linear-gradient(135deg,#a855f7,#ec4899)">S</div><div><div class="who">sara.designs</div><div class="msg">slide</div></div></div>
+      <div class="cm" id="cm1"><div class="av" style="background:linear-gradient(135deg,#38bdf8,#6366f1)">إ</div><div><div class="who">إنت</div><div class="msg" style="color:var(--o)">slide</div></div><div id="heart" class="emoji" style="margin-right:auto;font-size:34px">❤️</div></div>
+      <div id="input"><div class="av" style="width:56px;height:56px;font-size:24px;background:linear-gradient(135deg,#38bdf8,#6366f1)">إ</div><div style="font-weight:800;font-size:36px;direction:ltr;flex:1;text-align:right"><span id="ctxt"></span><span id="ccaret" style="display:inline-block;width:3px;height:40px;background:var(--ink);vertical-align:middle;margin-left:3px"></span></div><div id="post">نشر</div></div>
     </div>
-    <div class="abs h-m" id="c4" style="left:110px;width:860px;top:1290px;font-size:50px">
-      <span class="w">بالتعليقات</span> <span class="w">وبتوصلك</span> <span class="w grad-o">عالخاص</span> <span class="w emoji">📩</span>
-    </div>
-  </div>
+    <div class="t-l" id="c3" style="font-size:72px"><span class="w">اكتب</span> <span class="w"><span id="slidepill">slide</span></span> <span class="w">بالتعليقات</span></div>
+    <div class="t-m" id="c4"><span class="w">وبتوصلك</span> <span class="w">الطريقة</span> <span class="w">والبرومبتات</span> <span class="w or">عالخاص</span> <span class="w emoji">📩</span></div>
+  </div></div>
 
   </div>
-  </div><!-- world -->
 
-  <canvas id="fx" width="1080" height="1920"></canvas>
   <div id="ripple"></div>
-  <svg id="cursor" viewBox="0 0 48 48"><path d="M10 4 L10 38 L19 30 L25 44 L31 41 L25 28 L37 28 Z" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
-
-  <div id="badge" class="glass"><span class="dot"></span><span id="btxt"></span></div>
-  <div id="timer" class="glass" style="display:none"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="14" r="8"/><path d="M12 14V10M9 2h6M19 6l-1.5 1.5"/></svg><span class="num" id="tnum">00:00</span><span id="tok" style="color:var(--green);opacity:0">✓</span></div>
+  <svg id="cursor" viewBox="0 0 48 48"><path d="M10 4 L10 38 L19 30 L25 44 L31 41 L25 28 L37 28 Z" fill="#fff" stroke="#231C17" stroke-width="2.5" stroke-linejoin="round"/></svg>
   <div id="progress"></div>
-  <div id="vignette"></div>
-  <div id="flash"></div>
 </div>
-
 <script src="assets/js/gsap.min.js"></script>
-<script src="assets/js/CustomEase.min.js"></script>
 <script src="reel.js"></script>
 </body>
 </html>
