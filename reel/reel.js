@@ -1,6 +1,6 @@
 /* Deterministic reel timeline (v4, light notebook). window.render(t) draws the frame at t seconds. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const DUR = 20.6;
+const DUR = 27.8;
 const CUES = [];
 const cue = (t, s, g = 1) => CUES.push({ t: +t.toFixed(3), s, g });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -39,10 +39,10 @@ function cursorPath(t0, pts, taps = []) {
 }
 
 /* ================================================================ */
-const SLIDE_T = [.08, .52, .96, 1.4];
-const TYPE = { t0: 9.95, t1: 11.35, text: 'اعمل عرض 8 سلايدات لـ Bloom Café', text2: ' بألوان البراند والخط Cairo، وحط الصور اللي رفعتها، و…' };
-const CTYPE = { t0: 17.15, dt: .085, text: 'slide' };
-const GEN = [{ t0: 12.65, d: 1.7 }, { t0: 12.7, d: 1.9 }, { t0: 12.75, d: 2.1 }];
+const SLIDE_T = [.3, 1.3, 2.3, 3.3];
+const TYPE = { t0: 18.35, t1: 19.45, text: 'اعمل عرض 8 سلايدات لـ Bloom Café', text2: ' بألوان البراند والخط Cairo، وحط الصور اللي رفعتها، و…' };
+const CTYPE = { t0: 24.2, dt: .085, text: 'slide' };
+const GEN = [{ t0: 20.0, d: 1.1 }, { t0: 20.05, d: 1.25 }, { t0: 20.1, d: 1.4 }];
 
 function build() {
   const bloom = '<circle cx="50" cy="50" r="48" fill="#1F3D2B" stroke="#F6EFE3" stroke-width="3"/><path d="M50 20 C66 33 66 57 50 74 C34 57 34 33 50 20Z" fill="#8DB255"/><path d="M50 74 C40 60 26 56 18 58 C24 70 38 76 50 74Z" fill="#8DB255" opacity=".8"/><path d="M50 74 C60 60 74 56 82 58 C76 70 62 76 50 74Z" fill="#8DB255" opacity=".8"/><circle cx="50" cy="80" r="5" fill="#D9683C"/>';
@@ -68,77 +68,77 @@ function build() {
   const SEND = center('#send'), POST = center('#post');
   ['#s2', '#s4', '#s5'].forEach(s => $(s).style.opacity = 0);
 
-  /* ============ HOOK 0 – 2.5 : payoff first ============ */
+  /* ============ HOOK 0 – 5.2 (voice 0–4.6) ============ */
   tl.set('#s1', { opacity: 1 }, 0);
-  cue(0, 'thump', .9);
-  tl.fromTo('#h1', { scale: 1.06 }, { scale: 1, duration: .7, ease: 'power3.out' }, 0);
-  tl.fromTo('.strike', { '--sx': 0 }, { '--sx': 1, duration: .35, ease: 'power2.out' }, .35); cue(.35, 'tock', .7);
-  words('#h2', .15, .08, .4);
-  rise('#win', .05, .55, { y: 60, scale: .95 });
+  cue(0, 'thump', .8);
+  tl.fromTo('#h1', { scale: 1.06 }, { scale: 1, duration: .8, ease: 'power3.out' }, 0);
+  tl.fromTo('.strike', { '--sx': 0 }, { '--sx': 1, duration: .35, ease: 'power2.out' }, .95); cue(.95, 'tock', .6);
+  words('#h2', 1.05, .1, .45);
+  rise('#win', .2, .6, { y: 60, scale: .95 });
   SLIDE_T.forEach((t, i) => {
     const g = '#g' + (i + 1); hide(g);
-    tl.fromTo(g, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, t);
-    $$(g + ' > *').forEach((e, k) => { hide(e); tl.fromTo(e, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .28, ease: 'power3.out' }, t + .05 + k * .025); });
-    if (i) cue(t, 'tock', .45);
-    popIn('#th' + (i + 1), t + .1, .3);
+    tl.fromTo(g, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: .35, ease: 'power3.out' }, t);
+    $$(g + ' > *').forEach((e, k) => { hide(e); tl.fromTo(e, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out' }, t + .06 + k * .035); });
+    if (i) cue(t, 'tock', .4);
+    popIn('#th' + (i + 1), t + .12, .35);
   });
-  popIn('#pay', 1.35, .45); cue(1.35, 'thump', .8);
-  sceneOut('#s1', 2.3);
+  popIn('#pay', 2.65, .5); cue(2.65, 'thump', .7);
+  sceneOut('#s1', 5.0);
 
-  /* ============ STEP 1 4.9 – 8.5 ============ */
-  { const B = 2.5;
-  sceneIn('#s2', B); cue(B, 'step', .7);
-  popIn('#p1', B + .05); words('#t1', B + .18, .07);
-  ['#r1', '#r2', '#r3'].forEach((s, i) => rise(s, B + .4 + i * .1, .55));
-  const tt = [B + 1.15, B + 1.6, B + 2.05];
-  cursorPath(B + .8, [{ t: B + .8, x: 540, y: 1460 }, { t: B + 1.1, ...T1[0] }, { t: B + 1.35, ...T1[0] }, { t: B + 1.55, ...T1[1] }, { t: B + 1.8, ...T1[1] }, { t: B + 2.0, ...T1[2] }],
+  /* ============ STEP 1 5.3 – 10.7 (voice 5.45–10.3) ============ */
+  { const B = 5.3;
+  sceneIn('#s2', B); cue(B, 'step', .6);
+  popIn('#p1', B + .1); words('#t1', B + 1.05, .08);
+  ['#r1', '#r2', '#r3'].forEach((s, i) => rise(s, B + 1.25 + i * .1, .55));
+  const tt = [B + 1.95, B + 2.85, B + 3.55];
+  cursorPath(B + 1.6, [{ t: B + 1.6, x: 540, y: 1460 }, { t: B + 1.9, ...T1[0] }, { t: B + 2.5, ...T1[0] }, { t: B + 2.8, ...T1[1] }, { t: B + 3.2, ...T1[1] }, { t: B + 3.5, ...T1[2] }],
     tt.map((t, i) => ({ t, ...T1[i] })));
-  tt.forEach((t, i) => { const r = `#r${i + 1}`; tl.to(`${r} .knob`, { x: -50, duration: .25, ease: 'power3.out' }, t + .02); tl.to(`${r} .fill`, { opacity: 1, duration: .2 }, t + .02); cue(t + .04, 'bell' + i, .45); });
-  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 2.3);
-  popIn('#ok1', B + 2.35); cue(B + 2.35, 'done', .7);
-  sceneOut('#s2', B + 3.3); }
+  tt.forEach((t, i) => { const r = `#r${i + 1}`; tl.to(`${r} .knob`, { x: -50, duration: .25, ease: 'power3.out' }, t + .02); tl.to(`${r} .fill`, { opacity: 1, duration: .2 }, t + .02); cue(t + .04, 'bell' + i, .4); });
+  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 3.85);
+  popIn('#ok1', B + 4.1); cue(B + 4.1, 'done', .6);
+  sceneOut('#s2', B + 5.3); }
 
-  /* ============ STEP 2 8.5 – 11.9 ============ */
-  { const B = 6.1;
-  sceneIn('#s3', B); cue(B, 'step', .7);
-  popIn('#p2', B + .05); words('#t2', B + .18, .07);
-  rise('#kit', B + .4, .6);
-  popIn('#klogo', B + .65, .5); cue(B + .65, 'pop0', .7);
-  ['#sw1', '#sw2', '#sw3', '#sw4'].forEach((s, i) => { popIn(s, B + .85 + i * .12, .45); cue(B + .85 + i * .12, 'pop' + i, .6); });
-  rise('#font', B + 1.4, .5, { y: 20 }); cue(B + 1.4, 'tock', .5);
-  ['#ph1', '#ph2', '#ph3', '#ph4'].forEach((s, i) => { rise(s, B + 1.65 + i * .1, .5, { y: 30, scale: .92 }); cue(B + 1.65 + i * .1, 'tock', .4); });
-  popIn('#ok2', B + 2.3); cue(B + 2.3, 'done', .7);
-  sceneOut('#s3', B + 3.1); }
+  /* ============ STEP 2 10.85 – 16.9 (voice 10.95–16.4) ============ */
+  { const B = 10.85;
+  sceneIn('#s3', B); cue(B, 'step', .6);
+  popIn('#p2', B + .1); words('#t2', B + 1.1, .08);
+  rise('#kit', B + 2.4, .55);
+  popIn('#klogo', B + 2.85, .5); cue(B + 2.85, 'pop0', .6);
+  ['#sw1', '#sw2', '#sw3', '#sw4'].forEach((s, i) => { popIn(s, B + 3.45 + i * .1, .45); cue(B + 3.45 + i * .1, 'pop' + i, .5); });
+  rise('#font', B + 4.2, .5, { y: 20 }); cue(B + 4.2, 'tock', .45);
+  ['#ph1', '#ph2', '#ph3', '#ph4'].forEach((s, i) => { rise(s, B + 4.7 + i * .09, .5, { y: 30, scale: .92 }); cue(B + 4.7 + i * .09, 'tock', .35); });
+  popIn('#ok2', B + 5.35); cue(B + 5.35, 'done', .6);
+  sceneOut('#s3', B + 5.95); }
 
-  /* ============ STEP 3 11.9 – 18.5 ============ */
-  { const B = 9.5;
-  sceneIn('#s4', B); cue(B, 'step', .7);
-  popIn('#p3', B + .05); words('#t3', B + .18, .07);
-  rise('#comp', B + .35, .6);
-  for (let k = 0, t = TYPE.t0; t < TYPE.t1; k++, t += .11) cue(t, 'key', .5);
-  popIn('#lock', TYPE.t1 + .1, .45); cue(TYPE.t1 + .1, 'lock', .7);
-  cursorPath(B + 2.25, [{ t: B + 2.25, x: 760, y: 1480 }, { t: B + 2.6, ...SEND }], [{ t: B + 2.66, ...SEND }]);
-  tl.to('#send', { scale: .9, duration: .08 }, B + 2.7).to('#send', { scale: 1, duration: .25, ease: 'back.out(2)' }, B + 2.78);
-  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 2.9);
-  tl.to('#comp', { opacity: 0, scale: .96, duration: .3, ease: 'power2.in' }, B + 2.95);
-  ['#gc1', '#gc2', '#gc3'].forEach((s, i) => rise(s, B + 3.05 + i * .08, .55));
-  GEN.forEach((g, i) => { [.3, .55, .8].forEach(k => cue(g.t0 + g.d * k, 'tick', .35)); cue(g.t0 + g.d, 'bell' + i, .5); popIn('#ex' + (i + 1), g.t0 + g.d + .05, .4); });
-  popIn('#ok3', B + 5.5); cue(B + 5.5, 'done', .8);
-  sceneOut('#s4', B + 6.15); }
+  /* ============ STEP 3 17.05 – 21.8 (voice 17.13–21.25) ============ */
+  { const B = 17.05;
+  sceneIn('#s4', B); cue(B, 'step', .6);
+  popIn('#p3', B + .1); words('#t3', B + 1.15, .08);
+  rise('#comp', B + 1.2, .5);
+  for (let k = 0, t = TYPE.t0; t < TYPE.t1; k++, t += .1) cue(t, 'key', .45);
+  popIn('#lock', TYPE.t1 + .05, .4); cue(TYPE.t1 + .05, 'lock', .6);
+  cursorPath(B + 2.2, [{ t: B + 2.2, x: 760, y: 1480 }, { t: B + 2.5, ...SEND }], [{ t: B + 2.55, ...SEND }]);
+  tl.to('#send', { scale: .9, duration: .08 }, B + 2.58).to('#send', { scale: 1, duration: .22, ease: 'back.out(2)' }, B + 2.66);
+  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 2.75);
+  tl.to('#comp', { opacity: 0, scale: .96, duration: .25, ease: 'power2.in' }, B + 2.75);
+  ['#gc1', '#gc2', '#gc3'].forEach((s, i) => rise(s, B + 2.85 + i * .07, .5));
+  GEN.forEach((g, i) => { [.35, .7].forEach(k => cue(g.t0 + g.d * k, 'tick', .3)); cue(g.t0 + g.d, 'bell' + i, .4); popIn('#ex' + (i + 1), g.t0 + g.d + .03, .35); });
+  popIn('#ok3', B + 4.45, .45); cue(B + 4.45, 'done', .6);
+  sceneOut('#s4', B + 4.75); }
 
-  /* ============ CTA 18.6 – 23.0 ============ */
-  { const B = 15.9;
-  sceneIn('#s5', B); cue(B, 'step', .7);
-  words('#c1', B + .05, .08);
-  rise('#cbox', B + .45, .6);
+  /* ============ CTA 21.95 – 27.8 (voice 21.9–27.1) ============ */
+  { const B = 21.95;
+  sceneIn('#s5', B); cue(B, 'step', .6);
+  words('#c1', B + .05, .09);
+  rise('#cbox', B + .7, .6);
   hide(['#cm1', '#heart']);
-  for (let k = 0; k < 5; k++) cue(CTYPE.t0 + k * CTYPE.dt, 'key', .55);
-  cursorPath(B + 1.45, [{ t: B + 1.45, x: 700, y: 1500 }, { t: B + 1.8, ...POST }], [{ t: B + 1.86, ...POST }]);
-  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 2.15);
-  rise('#cm1', B + 1.95, .45, { y: 20 }); cue(B + 1.95, 'pop1', .7);
-  popIn('#heart', B + 2.25, .45); cue(B + 2.25, 'bell2', .45);
-  words('#c3', B + 2.5, .12, .55); cue(B + 2.62, 'done', .8);
-  words('#c4', B + 2.95, .07); }
+  for (let k = 0; k < 5; k++) cue(CTYPE.t0 + k * CTYPE.dt, 'key', .5);
+  words('#c3', B + 2.1, .12, .5); cue(B + 2.2, 'done', .6);
+  cursorPath(B + 2.35, [{ t: B + 2.35, x: 700, y: 1500 }, { t: B + 2.65, ...POST }], [{ t: B + 2.72, ...POST }]);
+  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 3.0);
+  rise('#cm1', B + 2.82, .45, { y: 20 }); cue(B + 2.82, 'pop1', .6);
+  popIn('#heart', B + 3.1, .45); cue(B + 3.1, 'bell2', .4);
+  words('#c4', B + 3.6, .08); }
   tl.set({}, {}, DUR);
 }
 
@@ -153,23 +153,23 @@ function custom(t) {
   // gentle camera drift, no shakes
   world.style.transform = `scale(${(1 + .008 * Math.sin(t * .5)).toFixed(4)})`;
   // hook: stats count-up + active thumb
-  const sp = ss(.6, 1.0, t);
+  const sp = ss(1.5, 2.2, t);
   $('#v1').textContent = '+' + Math.round(38 * sp) + '%'; $('#v2').textContent = Math.round(12 * sp) + 'K'; $('#v3').textContent = (4.9 * sp).toFixed(1) + '★';
   ['80%', '70%', '95%'].forEach((w, i) => $('#b3' + (i + 1)).style.width = (parseFloat(w) * sp) + '%');
   let cur = -1; SLIDE_T.forEach((s, i) => { if (t >= s) cur = i; }); $$('.th').forEach((e, i) => e.classList.toggle('on', i === cur));
   // typing (visible + locked part)
   const P = [...TYPE.text, ...TYPE.text2], L1 = [...TYPE.text].length; const n = Math.floor(clamp((t - TYPE.t0) / (TYPE.t1 - TYPE.t0)) * P.length);
   $('#ptxt').textContent = P.slice(0, Math.min(n, L1)).join(''); $('#ptxt2').textContent = P.slice(L1, Math.max(L1, n)).join('');
-  $('#caret').style.opacity = (t > TYPE.t0 && t < TYPE.t1) || (Math.floor(t * 2.2) % 2 === 0 && t < 12.2) ? 1 : 0;
-  const cn = t < 17.85 ? Math.floor(clamp((t - CTYPE.t0) / (CTYPE.dt * 5)) * 5) : 0;
+  $('#caret').style.opacity = (t > TYPE.t0 && t < TYPE.t1) || (Math.floor(t * 2.2) % 2 === 0 && t < 19.6) ? 1 : 0;
+  const cn = t < 24.77 ? Math.floor(clamp((t - CTYPE.t0) / (CTYPE.dt * 5)) * 5) : 0;
   $('#ctxt').textContent = CTYPE.text.slice(0, cn); $('#ccaret').style.opacity = Math.floor(t * 2.2) % 2 === 0 ? 1 : 0;
   // slide pill breathing
-  const k = t > 18.6 ? .5 + .5 * Math.sin((t - 18.6) * 4) : 0;
+  const k = t > 25.6 ? .5 + .5 * Math.sin((t - 25.6) * 4) : 0;
   $('#slidepill').style.boxShadow = `0 16px ${40 + 20 * k}px rgba(242,106,27,${.35 + .2 * k})`;
   genCards(t);
 }
 function genCards(t) {
-  if (t < 12.4 || t > 16.0) return;
+  if (t < 19.7 || t > 21.9) return;
   GEN.forEach((g, i) => {
     const n = i + 1, p = clamp((t - g.t0) / g.d), A = $('#m' + n + 'a'), B = $('#m' + n + 'b');
     const shp = (((t * .9 + i * .3) % 1) * 300 - 100) + '% 0';
