@@ -77,6 +77,9 @@ bdi{unicode-bidi:isolate}
 #slot{display:inline-block;height:1.25em;overflow:hidden;vertical-align:bottom;position:relative;width:300px;text-align:center}
 #slot .list{position:absolute;inset:0 0 auto 0}
 #slot .list div{height:1.25em;line-height:1.25em}
+#slot2{display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;position:relative;width:240px;text-align:center}
+#slot2 .list{position:absolute;inset:0 0 auto 0}
+#slot2 .list div{height:1.3em;line-height:1.3em}
 
 /* ugly slide */
 #ugly{position:absolute;left:120px;top:420px;width:840px;height:472px;background:#fff;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);font-family:Arial,Helvetica,sans-serif;direction:ltr;padding:60px}
@@ -113,7 +116,7 @@ bdi{unicode-bidi:isolate}
 #send{position:absolute;left:430px;bottom:34px;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#FFB067,var(--orange));display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(242,106,27,.6)}
 
 /* slides window */
-#win{position:absolute;left:40px;top:380px;width:1000px;height:780px;border-radius:44px;transform-origin:50% 0}
+#win{position:absolute;left:40px;top:530px;width:1000px;height:780px;border-radius:44px;transform-origin:50% 0}
 #win .bar{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;padding:0 30px;gap:18px;border-bottom:2px solid rgba(255,255,255,.12)}
 #win .bar img{width:50px;height:50px}
 #frame{position:absolute;left:30px;top:116px;width:940px;height:529px;border-radius:22px;overflow:hidden;perspective:1800px;background:#0b0f0c;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -267,15 +270,15 @@ bdi{unicode-bidi:isolate}
   <!-- ============ S3 SOLUTION ============ -->
   <div class="scene" id="s3"><div class="sh" style="position:absolute;inset:0;transform:translateY(240px);transform-style:preserve-3d">
     <div class="abs h-xl" id="q1" style="left:40px;right:40px;top:520px;font-size:112px">
-      <span class="w">خلّي</span> <span class="w grad-o">الـAI</span>
+      <span class="w">هيك</span> <span class="w grad-o">بتعملها</span>
     </div>
     <div class="abs h-xl" id="q2" style="left:40px;right:40px;top:660px;font-size:100px">
-      <span class="w">يصمّمها</span> <span class="w">عنك</span> <span class="w emoji">🪄</span>
+      <span class="w">بـ3</span> <span class="w">خطوات</span> <span class="w emoji">👇</span>
     </div>
     <div class="abs" id="q3" style="left:60px;right:60px;top:860px;display:flex;justify-content:center;gap:22px">
-      <div class="chip glass w" style="position:relative"><span style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--matcha),var(--terra))"></span>بألوانك</div>
-      <div class="chip glass w" style="position:relative"><span class="emoji">🏷️</span>بلوغوك</div>
-      <div class="chip glass w" style="position:relative"><span class="emoji">🖼️</span>بصورك</div>
+      <div class="chip glass w" style="position:relative"><span class="grad-o" style="font-weight:900">1</span>وصّل</div>
+      <div class="chip glass w" style="position:relative"><span class="grad-o" style="font-weight:900">2</span>جهّز</div>
+      <div class="chip glass w" style="position:relative"><span class="grad-o" style="font-weight:900">3</span>اكتب</div>
     </div>
   </div>
   </div>
@@ -329,7 +332,8 @@ bdi{unicode-bidi:isolate}
         <div style="font-weight:800;font-size:28px;color:rgba(255,255,255,.7);margin-right:8px">اختار اللي بتحبه</div>
       </div>
       <div class="chip" style="left:290px;width:380px;top:110px;height:68px;font-size:28px;background:rgba(242,106,27,.18);border:2px solid rgba(242,106,27,.55);padding:0 24px"><span class="emoji">📎</span> <bdi>Brand Kit</bdi> · 7 ملفات</div>
-      <div id="prompt"><span id="ptxt"></span><span id="caret"></span></div>
+      <div id="prompt"><span id="ptxt"></span><span id="ptxt2" style="filter:blur(10px);opacity:.85"></span><span id="caret"></span></div>
+      <div class="chip" id="lock" style="left:150px;width:660px;top:300px;height:84px;background:rgba(10,12,24,.72);border:2px solid rgba(242,106,27,.85);box-shadow:0 0 40px rgba(242,106,27,.4);font-size:32px"><span class="emoji">🔒</span> البرومبت الكامل بيوصلك عالخاص</div>
       <div id="send"><svg width="50" height="50" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
   </div>
@@ -368,7 +372,21 @@ bdi{unicode-bidi:isolate}
   </div>
 
   <!-- ============ S7 RESULT ============ -->
-  <div class="scene" id="s7"><div class="sh" style="position:absolute;inset:0;transform:translateY(100px);transform-style:preserve-3d">
+  <div class="scene" id="s7"><div class="sh" style="position:absolute;inset:0;transform:translateY(60px);transform-style:preserve-3d">
+    <div class="abs h-l" id="ha1" style="left:40px;right:40px;top:270px;font-size:80px">
+      <span class="w">عروض</span> <span class="w">وبروبوزالات</span> <span class="w">بتبهر</span>
+    </div>
+    <div class="abs h-m" id="ha2" style="left:40px;right:40px;top:388px;font-size:60px">
+      <span id="slot2" class="w"><span class="list grad-o"><div>زبونك</div><div>مديرك</div><div>الرعاة</div></span></span> <span class="w">بدقايق</span> <span class="w emoji">⚡</span>
+    </div>
+    <div class="abs" id="hb1" style="left:40px;right:40px;top:282px;display:flex;justify-content:center;gap:18px">
+      <div class="chip glass w" style="position:relative;height:88px;font-size:34px;padding:0 26px;direction:ltr"><div class="chatgpt-bg" style="width:50px;height:50px"><img src="assets/logos/chatgpt.svg" style="width:32px;height:32px"></div>ChatGPT</div>
+      <div class="chip glass w" style="position:relative;height:88px;font-size:34px;padding:0 26px;direction:ltr"><img src="assets/logos/claude.svg" style="width:46px;height:46px">Claude</div>
+      <div class="chip glass w" style="position:relative;height:88px;font-size:34px;padding:0 26px;direction:ltr"><img src="assets/logos/gemini.svg" style="width:46px;height:46px">Gemini</div>
+    </div>
+    <div class="abs h-m" id="hb2" style="left:40px;right:40px;top:394px;font-size:60px">
+      <span class="w">+</span> <span class="w hl" style="--hlc:#FBBC04;color:#1a1300"><bdi>Google Slides</bdi></span>
+    </div>
     <div id="win" class="glass dark">
       <div class="bar">
         <img src="assets/logos/googleslides.svg" style="filter:invert(73%) sepia(77%) saturate(1500%) hue-rotate(358deg) brightness(102%) contrast(97%)">
@@ -391,23 +409,34 @@ bdi{unicode-bidi:isolate}
       </div>
       <div id="thumbs"></div>
     </div>
-    <div class="abs glass" id="client" style="left:160px;width:760px;top:1130px;height:150px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 30px;text-align:center">
+    <div class="abs glass" id="client" style="left:160px;width:760px;top:1205px;height:150px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 30px;text-align:center">
       <div class="av" style="background:linear-gradient(135deg,#22C55E,#15803d);font-size:40px"><span class="emoji">🤝</span></div>
       <div><div style="font-weight:800;font-size:28px;color:rgba(255,255,255,.7)">الزبون</div><div style="font-weight:900;font-size:44px">«واو! مين صمّم هاد؟» <span class="emoji">😍</span></div></div>
     </div>
-    <div class="abs h-m" id="tag7" style="left:110px;width:860px;top:1330px;font-size:60px">
+    <div class="abs h-m" id="tag7" style="left:110px;width:860px;top:1385px;font-size:60px">
       <span class="w">بألوانك.</span> <span class="w">بلوغوك.</span> <span class="w grad-o">بصورك.</span>
     </div>
   </div>
   </div>
 
+  <!-- ============ SA AFTER ============ -->
+  <div class="scene" id="sa"><div class="sh" style="position:absolute;inset:0;transform:translateY(80px);transform-style:preserve-3d">
+    <div class="abs" id="aBefore" style="left:220px;top:330px;width:640px;height:360px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)"><div class="abs" style="left:0;top:0;width:840px;height:472px;transform:scale(.7619);transform-origin:0 0;background:#fff;border-radius:10px;font-family:Arial,Helvetica,sans-serif;direction:ltr;padding:60px"><div style="border:3px dashed #c4c7cc;color:#9aa0a6;display:flex;align-items:center;justify-content:center;height:170px;font-size:56px">Click to add title</div><div style="border:3px dashed #c4c7cc;color:#9aa0a6;display:flex;align-items:center;justify-content:center;height:130px;margin-top:28px;font-size:32px">Click to add text</div></div></div>
+    <div class="chip glass" id="aB" style="left:340px;width:400px;top:640px;height:76px;font-size:32px;border-color:rgba(255,59,59,.8)"><span style="color:#FF6B6B">✕</span> قبل · 3 ساعات</div>
+    <div class="abs" id="aAfter" style="left:220px;top:800px;width:640px;height:360px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 3px rgba(34,197,94,.75);direction:ltr"><div class="gs s-cover" style="transform:scale(.6809);transform-origin:0 0;width:940px;height:529px;right:auto"><div class="ph"></div><svg class="lg bloom" viewBox="0 0 100 100"></svg><div class="ttl">Bloom Café</div><div class="sub">خطة النمو 2027</div><div class="bar2"></div><div class="foot">عرض للمستثمرين • كانون الأول</div></div></div>
+    <div class="chip glass" id="aA" style="left:340px;width:400px;top:1110px;height:76px;font-size:32px;border-color:rgba(34,197,94,.85)"><span style="color:#4ade80">✓</span> بعد · 5 دقايق</div>
+    <div class="abs h-l" id="aT" style="left:110px;width:860px;top:1250px;font-size:66px">
+      <span class="w">نفس</span> <span class="w">الشغل…</span> <span class="w grad-o">بفرق</span> <span class="w grad-o">كبير</span>
+    </div>
+  </div></div>
+
   <!-- ============ S8 CTA ============ -->
   <div class="scene" id="s8"><div class="sh" style="position:absolute;inset:0;transform:translateY(130px);transform-style:preserve-3d">
     <div class="abs h-xl" id="c1" style="left:40px;right:40px;top:300px;font-size:92px">
-      <span class="w">بدك</span> <span class="w">البرومبتات</span>
+      <span class="w">بدك</span> <span class="w">الطريقة</span> <span class="w">كاملة</span>
     </div>
     <div class="abs h-xl" id="c2" style="left:40px;right:40px;top:418px;font-size:92px">
-      <span class="w grad-o">كاملة؟</span> <span class="w emoji">🤔</span>
+      <span class="w">والبرومبتات؟</span> <span class="w emoji">🤔</span>
     </div>
     <div class="abs glass" id="cbox" style="left:60px;top:600px;width:960px;height:480px">
       <div class="abs" style="right:36px;top:24px;font-weight:800;font-size:30px;color:rgba(255,255,255,.7)">التعليقات <span class="emoji">💬</span></div>
@@ -420,7 +449,7 @@ bdi{unicode-bidi:isolate}
       <span class="w">اكتب</span> <span class="w chip glass lens" id="slidepill" style="position:relative;display:inline-flex;height:112px;font-size:70px;padding:0 40px;vertical-align:middle;border-color:rgba(242,106,27,.8);box-shadow:0 0 50px rgba(242,106,27,.55),inset 0 2px 0 rgba(255,255,255,.4)"><bdi>slide</bdi></span> <span class="w emoji">👇</span>
     </div>
     <div class="abs h-m" id="c4" style="left:110px;width:860px;top:1290px;font-size:50px">
-      <span class="w">بالتعليقات</span> <span class="w">وبوصلك</span> <span class="w">البرومبتات</span> <span class="w">كاملة</span>
+      <span class="w">بالتعليقات</span> <span class="w">وبتوصلك</span> <span class="w grad-o">عالخاص</span> <span class="w emoji">📩</span>
     </div>
   </div>
 

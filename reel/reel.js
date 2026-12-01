@@ -1,7 +1,7 @@
 /* Deterministic reel timeline: window.render(t) draws frame at time t (seconds). */
 gsap.registerPlugin(CustomEase);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const DUR = 31.5;
+const DUR = 30.2;
 const CUES = [];                      // sound cues {t, s, g}
 const cue = (t, s, g = 1) => CUES.push({ t: +t.toFixed(3), s, g });
 const BURSTS = [];                    // particle bursts
@@ -99,160 +99,168 @@ function build() {
   for (let i = 0; i < 9; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 9); c.setAttribute('fill', '#FFE08A'); c.setAttribute('class', 'pk'); c.style.filter = 'drop-shadow(0 0 10px #FBBC04)'; c.style.opacity = 0; svg.appendChild(c); }
   ['#w1', '#w2', '#w3'].forEach(w => { const p = $(w); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L; });
 
-  /* ---------------- S1 HOOK 0 – 4.4 ---------------- */
-  sceneOn('#s1', 0);
+
+  /* ============ HOOK (result first) 0 – 5.6 ============ */
+  sceneOn('#s7', 0);
   tl.fromTo('#flash', { opacity: .45 }, { opacity: 0, duration: .4, ease: 'power2.out' }, 0);
-  cue(0, 'boom', 1); cue(0, 'whoosh', .7); shake(0, 18, .4);
-  words('#k1', .06, .05); cue(.06, 'pop', .6);
-  [['#t1', .3], ['#t2', .48], ['#t3', .66]].forEach(([s, t], i) => {
-    pop(s, t, .55, 'back.out(2.6)', { rotation: i === 1 ? 0 : (i ? -25 : 25), y: 90 });
-    pop('#l' + (i + 1), t + .1, .4, 'back.out(2)', { y: 30, scale: .6 });
-    cue(t, 'pop', 1); cue(t, 'pluck' + i, .5); punch(t, .015);
+  cue(0, 'boom', 1); cue(0, 'whoosh', .7); shake(0, 18, .4); punch(0, .05);
+  hide('#win'); tl.fromTo('#win', { opacity: 0, scale: .5, y: 260, rotationX: 32 }, { opacity: 1, scale: .9, y: 0, rotationX: 0, duration: .7, ease: 'back.out(1.5)' }, 0);
+  SLIDE_T.forEach((t, i) => {
+    const g = '#g' + (i + 1); hide(g);
+    tl.fromTo(g, { opacity: 0, rotationY: -75, x: 90 }, { opacity: 1, rotationY: 0, x: 0, duration: .5, ease: 'power3.out' }, t);
+    $$(g + ' > *').forEach((e, k) => { hide(e); tl.fromTo(e, { opacity: 0, y: 34, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: 'back.out(1.8)' }, t + .12 + k * .05); });
+    cue(t, i % 2 ? 'cardSlide3' : 'cardSlide1', 1); if (i) cue(t + .03, 'whoosh', .35);
+    pop('#th' + (i + 1), t + .2, .35, 'back.out(3)'); cue(t + .2, 'tick', .45);
   });
-  ['#w1', '#w2', '#w3'].forEach((w, i) => tl.to(w, { strokeDashoffset: 0, duration: .4, ease: 'power2.inOut' }, .9 + i * .05));
-  cue(.9, 'zip', .8);
-  pop('#tS', 1.25, .7, 'elastic.out(1,.55)', { rotation: -10, y: 60 });
-  cue(1.25, 'impact', .9); cue(1.28, 'shimmer', .6); shake(1.25, 10, .3); punch(1.25, .03);
-  words('#k2', 1.45, .1); hl('#k2 .hl', 1.62); cue(1.45, 'pop', .7);
-  words('#k3', 1.95, .07); cue(1.97, 'pop', .5);
-  hide('#slot .list'); tl.fromTo('#slot .list', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, 2.15);
-  tl.to('#slot .list', { y: '-1.25em', duration: .3, ease: 'back.out(2)' }, 2.55);
-  tl.to('#slot .list', { y: '-2.5em', duration: .3, ease: 'back.out(2)' }, 2.95);
-  cue(2.15, 'tick', .8); cue(2.55, 'tick', .8); cue(2.95, 'tick', .8);
-  words('#k4', 3.25, .06); hl('#k4 .hl', 3.35);
-  cue(3.35, 'boom', .8); shake(3.35, 16, .35); punch(3.35, .05);
-  exitZoom('#s1', 4.15, .25);
+  // 1) connect any AI + Google Slides
+  words('#hb1', .2, .12); [.2, .32, .44].forEach((t, i) => { cue(t, 'pop', .9); cue(t, 'pluck' + i, .45); });
+  words('#hb2', .75, .12); hl('#hb2 .hl', .9); cue(.8, 'impact', .6); cue(.85, 'shimmer', .5);
+  tl.to(['#hb1', '#hb2'], { opacity: 0, y: -40, duration: .22, ease: 'power2.in' }, 2.6); cue(2.6, 'whoosh', .5);
+  // 2) the outcome
+  words('#ha1', 2.8, .08); cue(2.8, 'pop', .7);
+  words('#ha2', 3.15, .1); cue(3.15, 'pop', .6);
+  hide('#slot2 .list'); tl.fromTo('#slot2 .list', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .25 }, 3.15);
+  tl.to('#slot2 .list', { y: '-1.3em', duration: .28, ease: 'back.out(2)' }, 3.65);
+  tl.to('#slot2 .list', { y: '-2.6em', duration: .28, ease: 'back.out(2)' }, 4.1);
+  cue(3.65, 'tick', .8); cue(4.1, 'tick', .8);
+  tl.to('#win', { scale: .78, y: -6, duration: .5, ease: 'power3.inOut' }, 4.2);
+  slideIn('#client', 4.4, { y: 120, scale: .7 }); cue(4.4, 'pop', 1); cue(4.45, 'success', .8); punch(4.45, .03);
+  hide('#tag7');
+  exitZoom('#s7', 5.4, .22);
 
-  /* ---------------- S2 PAIN 4.4 – 7.4 ---------------- */
-  sceneOn('#s2', 4.4);
-  tl.to('#bR', { opacity: .9, duration: .5 }, 4.4).to('#bR', { opacity: 0, duration: .3 }, 7.2);
-  tl.fromTo('#tint', { opacity: 0, background: 'rgba(120,0,0,.22)' }, { opacity: 1, duration: .4 }, 4.4).to('#tint', { opacity: 0, duration: .2 }, 7.2);
+  /* ============ PAIN 5.6 – 8.7 ============ */
+  { const B = 5.6;
+  sceneOn('#s2', B);
+  tl.to('#bR', { opacity: .9, duration: .5 }, B).to('#bR', { opacity: 0, duration: .3 }, B + 2.9);
+  tl.fromTo('#tint', { opacity: 0, background: 'rgba(120,0,0,.22)' }, { opacity: 1, duration: .4 }, B).to('#tint', { opacity: 0, duration: .2 }, B + 2.9);
   hide('#ugly');
-  tl.fromTo('#ugly', { opacity: 1, y: -900, rotation: -14 }, { y: 0, rotation: -3, duration: .7, ease: 'bounce.out' }, 4.42);
-  cue(4.68, 'cardPlace3', 1); cue(4.7, 'thud', .9); shake(4.72, 12, .3);
-  pop('#clock', 4.85); cue(4.85, 'pop', .8);
-  for (let t = 5.0, k = 0; t < 7.1; k++) { cue(t, 'tick', .45 + k * .012); t += Math.max(.09, .3 - k * .02); }
-  words('#p1', 5.05, .09); cue(5.05, 'pop', .4);
-  words('#p2', 5.7, .09); hl('#p2 .hl', 6.0); cue(6.0, 'buzz', .9); shake(6.02, 20, .45); punch(6.02, .04);
-  slideIn('#boss', 6.4, { x: -220, scale: .8 }); cue(6.4, 'pop', .8); cue(6.5, 'lowDown', .8);
-  tl.to('#ugly', { scale: .6, rotation: -8, y: 120, opacity: 0, duration: .3, ease: 'power3.in' }, 7.15);
-  cue(7.12, 'whoosh', .7);
-  tl.to(['#clock', '#p1', '#p2', '#boss'], { opacity: 0, y: 60, duration: .25, ease: 'power2.in' }, 7.15);
+  tl.fromTo('#ugly', { opacity: 1, y: -900, rotation: -14 }, { y: 0, rotation: -3, duration: .65, ease: 'bounce.out' }, B + .02);
+  cue(B + .26, 'cardPlace3', 1); cue(B + .28, 'thud', .9); shake(B + .3, 12, .3);
+  pop('#clock', B + .4); cue(B + .4, 'pop', .8);
+  for (let t = B + .55, k = 0; t < B + 2.6; k++) { cue(t, 'tick', .45 + k * .012); t += Math.max(.09, .3 - k * .02); }
+  words('#p1', B + .55, .09); cue(B + .55, 'pop', .4);
+  words('#p2', B + 1.15, .09); hl('#p2 .hl', B + 1.45); cue(B + 1.45, 'buzz', .9); shake(B + 1.47, 20, .45); punch(B + 1.47, .04);
+  slideIn('#boss', B + 1.9, { x: -220, scale: .8 }); cue(B + 1.9, 'pop', .8); cue(B + 2.0, 'lowDown', .8);
+  tl.to('#ugly', { scale: .6, rotation: -8, y: 120, opacity: 0, duration: .28, ease: 'power3.in' }, B + 2.85);
+  tl.to(['#clock', '#p1', '#p2', '#boss'], { opacity: 0, y: 60, duration: .25, ease: 'power2.in' }, B + 2.85);
+  cue(B + 2.82, 'whoosh', .7); }
 
-  /* ---------------- S3 SOLUTION 7.4 – 8.9 ---------------- */
-  sceneOn('#s3', 7.4);
-  cue(6.4, 'riser', .9);
-  tl.fromTo('#flash', { opacity: .3 }, { opacity: 0, duration: .45 }, 7.4);
-  tl.to('#bG', { opacity: .9, duration: .4 }, 7.4).to('#bG', { opacity: 0, duration: .5 }, 8.75);
-  cue(7.4, 'impact', 1); cue(7.42, 'shimmer', .8); shake(7.4, 14, .35); punch(7.4, .05);
-  words('#q1', 7.42, .1, .5); words('#q2', 7.68, .09);
-  words('#q3', 8.0, .12); cue(8.0, 'pop', .7); cue(8.12, 'pop', .7); cue(8.24, 'pop', .7);
-  exitZoom('#s3', 8.7, .22);
+  /* ============ BRIDGE 8.7 – 10.1 ============ */
+  { const B = 8.7;
+  sceneOn('#s3', B); cue(B - 1.0, 'riser', .85);
+  tl.fromTo('#flash', { opacity: .3 }, { opacity: 0, duration: .45 }, B);
+  tl.to('#bG', { opacity: .9, duration: .4 }, B).to('#bG', { opacity: 0, duration: .5 }, B + 1.25);
+  cue(B, 'impact', 1); cue(B + .02, 'shimmer', .7); shake(B, 14, .35); punch(B, .05);
+  words('#q1', B + .02, .1, .5); words('#q2', B + .25, .09);
+  words('#q3', B + .55, .12); [0, .12, .24].forEach(d => cue(B + .55 + d, 'pop', .7));
+  exitZoom('#s3', B + 1.2, .22); }
 
-  /* ---------------- S4 STEP 1 8.9 – 12.5 ---------------- */
-  sceneOn('#s4', 8.9); pageIn('#s4', 8.9);
-  pop('#h4 .num', 9.05, .5, 'back.out(3)'); cue(9.05, 'pop', .9);
-  slideIn('#h4 .num + div', 9.12, { x: -80 });
-  ['#r1', '#r2', '#r3'].forEach((s, i) => { slideIn(s, 9.22 + i * .11, { x: -260, rotationY: -25 }); cue(9.22 + i * .11, 'cardSlide1', .7); });
+  /* ============ STEP 1 10.1 – 13.5 ============ */
+  { const B = 10.1;
+  sceneOn('#s4', B); pageIn('#s4', B);
+  pop('#h4 .num', B + .15, .5, 'back.out(3)'); cue(B + .15, 'pop', .9);
+  slideIn('#h4 .num + div', B + .22, { x: -80 });
+  ['#r1', '#r2', '#r3'].forEach((s, i) => { slideIn(s, B + .32 + i * .11, { x: -260, rotationY: -25 }); cue(B + .32 + i * .11, 'cardSlide1', .7); });
   const tg = [755, 931, 1107];
-  cursorPath(9.45, [{ t: 9.45, x: 560, y: 1420 }, { t: 9.7, x: 156, y: tg[0] }, { t: 9.95, x: 156, y: tg[0] }, { t: 10.18, x: 156, y: tg[1] }, { t: 10.4, x: 156, y: tg[1] }, { t: 10.63, x: 156, y: tg[2] }],
-    [{ t: 9.74, x: 156, y: tg[0] }, { t: 10.22, x: 156, y: tg[1] }, { t: 10.67, x: 156, y: tg[2] }]);
-  [9.76, 10.24, 10.69].forEach((t, i) => {
-    const row = `#r${i + 1}`;
+  cursorPath(B + .55, [{ t: B + .55, x: 560, y: 1420 }, { t: B + .8, x: 156, y: tg[0] }, { t: B + 1.05, x: 156, y: tg[0] }, { t: B + 1.28, x: 156, y: tg[1] }, { t: B + 1.5, x: 156, y: tg[1] }, { t: B + 1.73, x: 156, y: tg[2] }],
+    [{ t: B + .84, x: 156, y: tg[0] }, { t: B + 1.32, x: 156, y: tg[1] }, { t: B + 1.77, x: 156, y: tg[2] }]);
+  [.86, 1.34, 1.79].forEach((d, i) => {
+    const t = B + d, row = `#r${i + 1}`;
     tl.to(`${row} .knob`, { x: 60, duration: .22, ease: 'back.out(2)' }, t);
     tl.to(`${row} .fill`, { opacity: 1, duration: .18 }, t);
     pop(`${row} .check`, t + .08, .4, 'back.out(3.5)');
     cue(t, 'switch7', 1); cue(t + .08, 'chime' + i, .6);
   });
-  tl.to('#cursor', { opacity: 0, duration: .2 }, 10.95);
-  pop('#drive', 11.0, .55, 'back.out(2.6)'); cue(11.0, 'success', .8); punch(11.0, .03);
-  pageOut('#s4', 12.2);
+  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 2.05);
+  pop('#drive', B + 2.1, .55, 'back.out(2.6)'); cue(B + 2.1, 'success', .8); punch(B + 2.1, .03);
+  pageOut('#s4', B + 3.1); }
 
-  /* ---------------- S5 STEP 2 12.5 – 16.3 ---------------- */
-  sceneOn('#s5', 12.5); pageIn('#s5', 12.5);
-  pop('#h5 .num', 12.62, .5, 'back.out(3)'); cue(12.62, 'pop', .9);
-  slideIn('#h5 .num + div', 12.68, { x: -80 });
-  hide('#kit'); tl.fromTo('#kit', { opacity: 0, scale: .85, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' }, 12.75);
-  cue(12.75, 'whoosh', .4);
-  pop('#klogo', 12.95, .55, 'back.out(2.6)', { rotation: 12 }); cue(12.95, 'pop', 1);
-  ['#sw1', '#sw2', '#sw3', '#sw4'].forEach((s, i) => { const t = 13.2 + i * .15; pop(s, t, .45, 'back.out(3.4)'); pop('#hx' + (i + 1), t + .05, .35, 'power3.out', { scale: .8, y: 20 }); cue(t, 'pluck' + i, .9); });
-  slideIn('#font', 13.85, { x: 120 }); cue(13.85, 'pop', .6);
-  ['#ph1', '#ph2', '#ph3', '#ph4'].forEach((s, i) => { const t = 14.15 + i * .12, rot = [-4, 3, -3, 4][i]; hide(s); tl.fromTo(s, { opacity: 0, y: -380, rotation: rot * 4, scale: 1.2 }, { opacity: 1, y: 0, rotation: rot, scale: 1, duration: .5, ease: 'back.out(1.8)' }, t); cue(t + .18, 'cardPlace1', .9); });
-  tl.to('#kit', { scale: .18, y: 520, opacity: 0, duration: .45, ease: 'power3.in' }, 15.2);
-  cue(15.2, 'whoosh', .8);
-  pop('#attach', 15.6, .5, 'back.out(3)'); cue(15.6, 'chipLay1', 1); cue(15.62, 'pop', .8); punch(15.6, .03);
-  pageOut('#s5', 16.0);
+  /* ============ STEP 2 13.5 – 17.1 ============ */
+  { const B = 13.5;
+  sceneOn('#s5', B); pageIn('#s5', B);
+  pop('#h5 .num', B + .12, .5, 'back.out(3)'); cue(B + .12, 'pop', .9);
+  slideIn('#h5 .num + div', B + .18, { x: -80 });
+  hide('#kit'); tl.fromTo('#kit', { opacity: 0, scale: .85, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' }, B + .25);
+  cue(B + .25, 'whoosh', .4);
+  pop('#klogo', B + .45, .55, 'back.out(2.6)', { rotation: 12 }); cue(B + .45, 'pop', 1);
+  ['#sw1', '#sw2', '#sw3', '#sw4'].forEach((s, i) => { const t = B + .7 + i * .15; pop(s, t, .45, 'back.out(3.4)'); pop('#hx' + (i + 1), t + .05, .35, 'power3.out', { scale: .8, y: 20 }); cue(t, 'pluck' + i, .9); });
+  slideIn('#font', B + 1.35, { x: 120 }); cue(B + 1.35, 'pop', .6);
+  ['#ph1', '#ph2', '#ph3', '#ph4'].forEach((s, i) => { const t = B + 1.65 + i * .12, rot = [-4, 3, -3, 4][i]; hide(s); tl.fromTo(s, { opacity: 0, y: -380, rotation: rot * 4, scale: 1.2 }, { opacity: 1, y: 0, rotation: rot, scale: 1, duration: .5, ease: 'back.out(1.8)' }, t); cue(t + .18, 'cardPlace1', .9); });
+  tl.to('#kit', { scale: .18, y: 520, opacity: 0, duration: .45, ease: 'power3.in' }, B + 2.7);
+  cue(B + 2.7, 'whoosh', .8);
+  pop('#attach', B + 3.05, .5, 'back.out(3)'); cue(B + 3.05, 'chipLay1', 1); cue(B + 3.07, 'pop', .8); punch(B + 3.05, .03);
+  pageOut('#s5', B + 3.3); }
 
-  /* ---------------- S6 STEP 3 16.3 – 19.1 ---------------- */
-  sceneOn('#s6', 16.3); pageIn('#s6', 16.3);
-  pop('#h6 .num', 16.4, .5, 'back.out(3)'); cue(16.4, 'pop', .9);
-  slideIn('#h6 .num + div', 16.46, { x: -80 });
-  hide('#comp'); tl.fromTo('#comp', { opacity: 0, scale: .9, y: 90 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' }, 16.5);
+  /* ============ STEP 3 17.1 – 20.0 ============ */
+  { const B = 17.1;
+  sceneOn('#s6', B); pageIn('#s6', B);
+  pop('#h6 .num', B + .1, .5, 'back.out(3)'); cue(B + .1, 'pop', .9);
+  slideIn('#h6 .num + div', B + .16, { x: -80 });
+  hide('#comp'); tl.fromTo('#comp', { opacity: 0, scale: .9, y: 90 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.6)' }, B + .2);
   for (let k = 0, t = TYPE.t0; t < TYPE.t1; k++, t += .07) cue(t, ['click1', 'click3', 'click5'][k % 3], .55);
-  cursorPath(18.0, [{ t: 18.0, x: 760, y: 1460 }, { t: 18.3, x: 540, y: 1146 }], [{ t: 18.36, x: 540, y: 1146 }]);
-  tl.to('#send', { scale: 1.18, duration: .1 }, 18.4).to('#send', { scale: 1, duration: .25, ease: 'back.out(3)' }, 18.5);
-  cue(18.4, 'send', .8);
-  tl.to('#cursor', { opacity: 0, duration: .15 }, 18.7);
-  exitZoom('#s6', 18.85, .22);
+  pop('#lock', TYPE.t1 + .05, .45, 'back.out(3)'); cue(TYPE.t1 + .05, 'chipLay1', 1); cue(TYPE.t1 + .07, 'pop', .8);
+  cursorPath(B + 1.95, [{ t: B + 1.95, x: 760, y: 1460 }, { t: B + 2.25, x: 540, y: 1146 }], [{ t: B + 2.31, x: 540, y: 1146 }]);
+  tl.to('#send', { scale: 1.18, duration: .1 }, B + 2.35).to('#send', { scale: 1, duration: .25, ease: 'back.out(3)' }, B + 2.45);
+  cue(B + 2.35, 'send', .8);
+  tl.to('#cursor', { opacity: 0, duration: .15 }, B + 2.6);
+  exitZoom('#s6', B + 2.7, .22); }
 
-  /* ---------------- SG GENERATING 19.1 – 22.2 ---------------- */
-  sceneOn('#sg', 19.1);
-  words('#gt', 19.12, .07); cue(19.12, 'whoosh', .5);
-  ['#gc1', '#gc2', '#gc3'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, y: 120, scale: .85 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(1.7)' }, 19.2 + i * .08); cue(19.2 + i * .08, 'cardSlide1', .6); });
+  /* ============ GENERATING 20.0 – 23.1 ============ */
+  { const B = 20.0;
+  sceneOn('#sg', B);
+  words('#gt', B + .02, .07); cue(B + .02, 'whoosh', .5);
+  ['#gc1', '#gc2', '#gc3'].forEach((s, i) => { hide(s); tl.fromTo(s, { opacity: 0, y: 120, scale: .85 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(1.7)' }, B + .1 + i * .08); cue(B + .1 + i * .08, 'cardSlide1', .6); });
   GEN.forEach((g, i) => {
     [.25, .45, .62, .8].forEach(k => cue(g.t0 + g.d * k, 'tick', .45));
     cue(g.t0 + g.d, 'chime' + i, .7);
     pop('#ex' + (i + 1), g.t0 + g.d + .05, .4, 'back.out(3)', { y: 20, scale: .7 });
   });
-  cue(21.15, 'riser', .85);
-  ['#gc1', '#gc2', '#gc3'].forEach((s, i) => tl.to(s, { x: [340, 0, -340][i], y: -40, scale: .45, opacity: 0, duration: .38, ease: 'power3.in' }, 21.82));
-  tl.to('#gt', { opacity: 0, y: -40, duration: .25 }, 21.82);
-  cue(21.82, 'whoosh', .8);
+  cue(B + 2.05, 'riser', .85);
+  ['#gc1', '#gc2', '#gc3'].forEach((s, i) => tl.to(s, { x: [340, 0, -340][i], y: -40, scale: .45, opacity: 0, duration: .38, ease: 'power3.in' }, B + 2.72));
+  tl.to('#gt', { opacity: 0, y: -40, duration: .25 }, B + 2.72);
+  cue(B + 2.72, 'whoosh', .8); }
 
-  /* ---------------- S7 RESULT 22.2 – 27.3 ---------------- */
-  sceneOn('#s7', 22.2);
-  tl.fromTo('#flash', { opacity: .3 }, { opacity: 0, duration: .45 }, 22.2);
-  cue(22.2, 'boom', 1); cue(22.2, 'impact', .8); shake(22.2, 20, .45); punch(22.2, .06);
-  hide('#win'); tl.fromTo('#win', { opacity: 0, scale: .55, y: 260, rotationX: 35 }, { opacity: 1, scale: 1, y: 0, rotationX: 0, duration: .75, ease: 'back.out(1.5)' }, 22.2);
-  SLIDE_T.forEach((t, i) => {
-    const g = '#g' + (i + 1); hide(g);
-    tl.fromTo(g, { opacity: 0, rotationY: -75, x: 90 }, { opacity: 1, rotationY: 0, x: 0, duration: .5, ease: 'power3.out' }, t);
-    $$(g + ' > *').forEach((e, k) => { hide(e); tl.fromTo(e, { opacity: 0, y: 34, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: 'back.out(1.8)' }, t + .15 + k * .05); });
-    cue(t, i % 2 ? 'cardSlide3' : 'cardSlide1', 1); cue(t + .05, 'whoosh', .3);
-    pop('#th' + (i + 1), t + .22, .35, 'back.out(3)'); cue(t + .22, 'tick', .5);
-  });
-  tl.to('#win', { scale: .88, y: -20, duration: .5, ease: 'power3.inOut' }, 26.0);
-  slideIn('#client', 26.15, { y: 120, scale: .7 }); cue(26.15, 'pop', 1); cue(26.2, 'success', .9); punch(26.2, .03);
-  words('#tag7', 26.5, .18, .4); [26.5, 26.68, 26.86].forEach(t => { cue(t, 'thud', .7); shake(t, 7, .2); });
-  exitZoom('#s7', 27.15, .22);
+  /* ============ BEFORE / AFTER 23.1 – 26.0 ============ */
+  { const B = 23.1;
+  sceneOn('#sa', B);
+  tl.fromTo('#flash', { opacity: .25 }, { opacity: 0, duration: .4 }, B);
+  cue(B, 'boom', .9); shake(B, 14, .35); punch(B, .04);
+  hide('#aBefore'); tl.fromTo('#aBefore', { opacity: 0, y: -80, rotation: -4, scale: .9 }, { opacity: 1, y: 0, rotation: -1.5, scale: 1, duration: .5, ease: 'back.out(1.6)' }, B + .05);
+  pop('#aB', B + .3, .4, 'back.out(3)'); cue(B + .3, 'buzz', .45);
+  hide('#aAfter'); tl.fromTo('#aAfter', { opacity: 0, y: 120, rotation: 4, scale: .85 }, { opacity: 1, y: 0, rotation: 1.5, scale: 1, duration: .55, ease: 'back.out(1.7)' }, B + .75);
+  cue(B + .75, 'cardSlide1', 1); cue(B + .78, 'impact', .7); cue(B + .8, 'shimmer', .7);
+  pop('#aA', B + 1.0, .4, 'back.out(3)'); cue(B + 1.0, 'success', .8);
+  words('#aT', B + 1.35, .1); cue(B + 1.35, 'pop', .6);
+  exitZoom('#sa', B + 2.75, .22); }
 
-  /* ---------------- S8 CTA 27.4 – 31.5 ---------------- */
-  sceneOn('#s8', 27.4);
-  words('#c1', 27.42, .09); cue(27.42, 'pop', .8);
-  words('#c2', 27.62, .1); cue(27.64, 'pop', .8);
-  hide('#cbox'); tl.fromTo('#cbox', { opacity: 0, y: 110, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(1.6)' }, 27.8);
-  cue(27.8, 'whoosh', .4);
+  /* ============ CTA 26.0 – 30.2 ============ */
+  { const B = 26.0;
+  sceneOn('#s8', B);
+  words('#c1', B + .02, .09); cue(B + .02, 'pop', .8);
+  words('#c2', B + .22, .1); cue(B + .24, 'pop', .8);
+  hide('#cbox'); tl.fromTo('#cbox', { opacity: 0, y: 110, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(1.6)' }, B + .4);
+  cue(B + .4, 'whoosh', .4);
   hide(['#cm1', '#cm2', '#heart']);
   for (let k = 0; k < 5; k++) cue(CTYPE.t0 + k * CTYPE.dt, ['click1', 'click3', 'click5'][k % 3], .7);
-  cursorPath(28.4, [{ t: 28.4, x: 640, y: 1500 }, { t: 28.7, x: 175, y: 1140 }], [{ t: 28.76, x: 175, y: 1140 }]);
-  tl.to('#post', { scale: .9, duration: .07 }, 28.78).to('#post', { scale: 1, duration: .22, ease: 'back.out(3)' }, 28.85);
-  tl.to('#cursor', { opacity: 0, duration: .2 }, 29.05);
-  tl.fromTo('#cm1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(2)' }, 28.88); cue(28.88, 'send', .6);
-  tl.fromTo('#heart', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(4)' }, 29.1); cue(29.1, 'pop', 1);
-  tl.fromTo('#cm2', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .4, ease: 'back.out(2)' }, 29.45); cue(29.45, 'notify', 1);
-  words('#c3', 29.85, .12, .5); cue(29.85, 'pop', .7); cue(29.97, 'impact', .8); cue(29.99, 'shimmer', .7); punch(29.97, .04); shake(29.97, 10, .25);
-  words('#c4', 30.3, .09); cue(30.3, 'pop', .5);
+  cursorPath(B + 1.0, [{ t: B + 1.0, x: 640, y: 1500 }, { t: B + 1.3, x: 175, y: 1140 }], [{ t: B + 1.36, x: 175, y: 1140 }]);
+  tl.to('#post', { scale: .9, duration: .07 }, B + 1.38).to('#post', { scale: 1, duration: .22, ease: 'back.out(3)' }, B + 1.45);
+  tl.to('#cursor', { opacity: 0, duration: .2 }, B + 1.65);
+  tl.fromTo('#cm1', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(2)' }, B + 1.48); cue(B + 1.48, 'send', .6);
+  tl.fromTo('#heart', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(4)' }, B + 1.7); cue(B + 1.7, 'pop', 1);
+  tl.fromTo('#cm2', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .4, ease: 'back.out(2)' }, B + 2.05); cue(B + 2.05, 'notify', 1);
+  words('#c3', B + 2.45, .12, .5); cue(B + 2.45, 'pop', .7); cue(B + 2.57, 'impact', .8); cue(B + 2.59, 'shimmer', .7); punch(B + 2.57, .04); shake(B + 2.57, 10, .25);
+  words('#c4', B + 2.9, .09); cue(B + 2.9, 'pop', .5); }
   tl.set({}, {}, DUR);
 }
 
-const TYPE = { t0: 16.75, t1: 18.0, text: 'اعمل عرض 8 سلايدات لـ Bloom Café بألوان البراند والخط Cairo، وحط الصور اللي رفعتها 🚀' };
-const CTYPE = { t0: 28.1, dt: .08, text: 'slide' };
-const SLIDE_T = [22.5, 23.35, 24.2, 25.05];
-const GEN = [{ t0: 19.45, d: 1.75 }, { t0: 19.5, d: 1.95 }, { t0: 19.55, d: 2.15 }];
+const TYPE = { t0: 17.4, t1: 18.85, text: 'اعمل عرض 8 سلايدات لـ Bloom Café', text2: ' بألوان البراند والخط Cairo، وحط الصور اللي رفعتها، واعمل…' };
+const CTYPE = { t0: 26.7, dt: .08, text: 'slide' };
+const SLIDE_T = [.08, .95, 1.8, 2.65];
+const GEN = [{ t0: 20.35, d: 1.65 }, { t0: 20.4, d: 1.85 }, { t0: 20.45, d: 2.05 }];
 const BADGES = [
-  [4.5, 7.2, 'المشكلة', '#FF3B3B'], [7.5, 8.7, 'الحل', '#22C55E'],
-  [9.0, 12.2, 'خطوة 1 من 3', '#F26A1B'], [12.6, 16.0, 'خطوة 2 من 3', '#F26A1B'], [16.4, 18.85, 'خطوة 3 من 3', '#F26A1B'],
-  [19.2, 21.82, 'عم يصمّم…', '#8B5CF6'], [22.3, 27.15, 'النتيجة', '#FBBC04']
+  [5.7, 8.5, 'المشكلة', '#FF3B3B'], [8.8, 9.9, 'الحل', '#22C55E'],
+  [10.2, 13.2, 'خطوة 1 من 3', '#F26A1B'], [13.6, 16.8, 'خطوة 2 من 3', '#F26A1B'], [17.2, 19.8, 'خطوة 3 من 3', '#F26A1B'],
+  [20.1, 22.72, 'عم يصمّم…', '#8B5CF6'], [23.2, 25.85, 'الفرق', '#FBBC04']
 ];
 
 /* ================================================================ */
@@ -312,8 +320,8 @@ function custom(t) {
   });
 
   // clock
-  if (t > 4.8 && t < 7.5) {
-    const p = clamp((t - 4.85) / 2.3); const e = p * p;
+  if (t > 5.9 && t < 8.8) {
+    const p = clamp((t - 6.0) / 2.6); const e = p * p;
     const mins = e * 204; const mAng = mins * 6, hAng = (348 + mins) * .5;
     $('#mh').style.transform = `rotate(${mAng}deg)`; $('#hh').style.transform = `rotate(${hAng}deg)`;
     let tot = 23 * 60 + 48 + Math.round(mins); tot %= 1440; let h = Math.floor(tot / 60), m = tot % 60; const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
@@ -323,22 +331,22 @@ function custom(t) {
   // hex scramble
   const HX = ['#1F3D2B', '#8DB255', '#F6EFE3', '#D9683C'];
   HX.forEach((hx, i) => {
-    const t0 = 13.25 + i * .15; const el = $('#hx' + (i + 1));
+    const t0 = 14.25 + i * .15; const el = $('#hx' + (i + 1));
     if (t < t0 + .45 && t > t0) { const R2 = rng(Math.floor(t * 30) * 31 + i); el.textContent = '#' + Array.from({ length: 6 }, (_, k) => k < Math.floor((t - t0) / .45 * 6) ? hx[k + 1] : '0123456789ABCDEF'[Math.floor(R2() * 16)]).join(''); }
     else el.textContent = hx;
   });
 
   // typing
-  const P = [...TYPE.text]; const n = Math.floor(clamp((t - TYPE.t0) / (TYPE.t1 - TYPE.t0)) * P.length);
-  $('#ptxt').textContent = P.slice(0, n).join('');
+  const P = [...TYPE.text, ...TYPE.text2], L1 = [...TYPE.text].length; const n = Math.floor(clamp((t - TYPE.t0) / (TYPE.t1 - TYPE.t0)) * P.length);
+  $('#ptxt').textContent = P.slice(0, Math.min(n, L1)).join(''); $('#ptxt2').textContent = P.slice(L1, Math.max(L1, n)).join('');
   const typing = t > TYPE.t0 && t < TYPE.t1;
-  $('#caret').style.opacity = (typing || Math.floor(t * 2.4) % 2 === 0) && t < 18.4 ? 1 : 0;
-  const cn = t < 28.88 ? Math.floor(clamp((t - CTYPE.t0) / (CTYPE.dt * 5)) * 5) : 0;
+  $('#caret').style.opacity = (typing || Math.floor(t * 2.4) % 2 === 0) && t < 19.45 ? 1 : 0;
+  const cn = t < 27.48 ? Math.floor(clamp((t - CTYPE.t0) / (CTYPE.dt * 5)) * 5) : 0;
   $('#ctxt').textContent = CTYPE.text.slice(0, cn);
   $('#ccaret').style.opacity = Math.floor(t * 2.4) % 2 === 0 ? 1 : 0;
 
   // stats count-up
-  const sp = clamp((t - 23.6) / .8); const se = 1 - Math.pow(1 - sp, 3);
+  const sp = clamp((t - 1.1) / .8); const se = 1 - Math.pow(1 - sp, 3);
   $('#v1').textContent = '+' + Math.round(38 * se) + '%';
   $('#v2').textContent = Math.round(12 * se) + 'K';
   $('#v3').textContent = (4.9 * se).toFixed(1) + '★';
@@ -349,7 +357,7 @@ function custom(t) {
   $$('.th').forEach((e, i) => e.classList.toggle('on', i === cur));
 
   // CTA pill pulse
-  if (t > 30.4) { const k = .5 + .5 * Math.sin((t - 30.4) * 6); $('#slidepill').style.boxShadow = `0 0 ${40 + 40 * k}px rgba(242,106,27,${.45 + .35 * k}), inset 0 2px 0 rgba(255,255,255,.4)`; $('#slidepill').style.transform = `scale(${1 + .04 * k})`; }
+  if (t > 29.0) { const k = .5 + .5 * Math.sin((t - 29.0) * 6); $('#slidepill').style.boxShadow = `0 0 ${40 + 40 * k}px rgba(242,106,27,${.45 + .35 * k}), inset 0 2px 0 rgba(255,255,255,.4)`; $('#slidepill').style.transform = `scale(${1 + .04 * k})`; }
 
   genCards(t);
   drawFx(t);
@@ -357,7 +365,7 @@ function custom(t) {
 
 const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 function genCards(t) {
-  if (t < 19 || t > 22.3) return;
+  if (t < 19.9 || t > 23.2) return;
   GEN.forEach((g, i) => {
     const n = i + 1, p = clamp((t - g.t0) / g.d);
     const A = $('#m' + n + 'a'), B = $('#m' + n + 'b');
