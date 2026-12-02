@@ -1,0 +1,72 @@
+You are a senior motion designer and video editor. Build a 9:16 Instagram Reel
+(1080x1920, 30fps, 27.8 seconds) as ONE self-contained HTML file.
+
+TOOLS
+- GSAP (cdnjs, version 3.12.5) with a single paused master timeline, plus a
+  window.render(t) function that seeks to time t, so I can play it or export frames.
+- Add a Play button and a scrubber outside the 1080x1920 stage.
+- Font: Cairo (Google Fonts). Digits: Western 0-9 only, never Arabic-Indic.
+- RTL layout for the Arabic text.
+
+TOPIC
+"How to connect ChatGPT, Claude or Gemini to Google Slides and make a fully
+branded presentation in 5 minutes."
+
+LOOK
+- Notebook paper: warm off-white (#FCF7F0) with a soft orange square grid,
+  three small tick marks top-left, and an orange ribbon bookmark down the right
+  edge. Soft orange glow blobs drifting slowly.
+- Frosted-white glass cards. Accent colour: orange #F26A1B (gradient to #FF9A57).
+  Text colour: #231C17.
+- One centred auto-layout column per scene: everything centred horizontally and
+  vertically, equal margins, nothing floating or touching the edges. Keep the top
+  250px, the bottom 340px and the right 160px free (Instagram UI).
+- Smooth, soft motion only (power3.out, back.out(1.4)). No shaking, no flashes,
+  no confetti, no spinning.
+- Use the real logos for ChatGPT, Claude, Gemini and Google Slides (inline SVG).
+
+DEMO DECK
+The finished deck belongs to a fictional cafe, "Bloom Cafe": dark forest green
+(#1F3D2B), matcha (#8DB255), cream (#F6EFE3), terracotta (#D9683C). Four slides:
+cover, stats (+38% sales, 12K customers, 4.9 rating), menu (3 drinks), a quote
+slide. Show them in a Google Slides-style window with a thumbnail strip.
+
+SCENES, with on-screen Arabic text (Palestinian dialect)
+1. 0-5.2s HOOK, payoff first. "بطّل تضيّع ساعات على الـPresentation": the word
+   "ساعات" gets an orange strike-through. The finished Bloom Cafe deck flips
+   through its 4 slides in the Slides window. Then an orange pill: "هاد العرض
+   انعمل بـ5 دقايق ✓".
+2. 5.3-10.7s STEP 1. Pill "الخطوة الأولى", title "وصّل الـAI مع Google Slides".
+   Three glass rows (ChatGPT, Claude, Gemini), each with a toggle. A cursor
+   switches them on one after another. Then "Google Slides متصل ✓".
+3. 10.85-16.9s STEP 2. Pill "الخطوة الثانية", title "جهّز الـBrand Kit تبعك". A
+   glass card shows the logo, 4 colour swatches with HEX codes, the font
+   (Aa أب, Cairo) and 4 photos. Then "لوغو • ألوان • خط • صور ✓".
+4. 17.05-21.8s STEP 3. Pill "الخطوة الثالثة", title "اكتب البرومبت". A chat box
+   types only the FIRST line: "اعمل عرض 8 سلايدات لـ Bloom Cafe". The rest of
+   the prompt is blurred with a lock pill: "🔒 البرومبت الكامل بيوصلك عالخاص".
+   Press send. Then three cards (ChatGPT, Claude, Gemini) build the slides side
+   by side, each with a skeleton loader that fills with brand colours, a status
+   line and a progress bar, ending in "جاهز ✓". Then "جاهز على Google Slides ✓".
+5. 21.95-27.8s CTA. "بدك الطريقة كاملة والبرومبتات؟" Then a comments box:
+   one comment says "slide". A cursor types "slide" in the input and presses
+   post. Below: "اكتب slide بالتعليقات" (slide inside an orange pill), then
+   "وبتوصلك الطريقة والبرومبتات عالخاص 📩".
+IMPORTANT: never reveal the full prompt or the full method. The CTA is the only
+way to get them.
+
+VOICEOVER SCRIPT (male, young, Levantine; I record it separately)
+"بطّل تضيّع ساعات على الـPresentation… هاد العرض انعمل بخمس دقايق.
+أول خطوة: وصّل تشات جي بي تي، أو كلود، أو جيميناي، مع جوجل سلايدز.
+تاني خطوة: جهّز البراند كِت تبعك… اللوغو، الألوان، الخط، والصور.
+تالت خطوة: اكتب البرومبت، وخلّيه يصمّملك العرض كامل.
+بدك الطريقة كاملة والبرومبتات؟ اكتب "سلايد" بالتعليقات… وبتوصلك عالخاص."
+
+SOUND (for my editor, not in the HTML)
+Very soft and subtle: low muffled taps, soft wooden ticks, quiet key clicks.
+NO chimes, bells, whooshes, booms or risers. Duck under the voice.
+
+OUTPUT
+1. The complete HTML file in one code block.
+2. A table of the exact cue times (seconds) for every sound tick.
+3. Short instructions to screen-record it at 1080x1920 and add the voiceover.
